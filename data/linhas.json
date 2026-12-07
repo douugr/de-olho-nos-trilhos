@@ -1,0 +1,17 @@
+[
+  {"id": "1", "nome": "Azul", "rede": "metro", "operadora": "Metrô", "tipo": "estatal", "cor": "#0455A1"},
+  {"id": "2", "nome": "Verde", "rede": "metro", "operadora": "Metrô", "tipo": "estatal", "cor": "#007E5E"},
+  {"id": "3", "nome": "Vermelha", "rede": "metro", "operadora": "Metrô", "tipo": "estatal", "cor": "#EE372F"},
+  {"id": "15", "nome": "Prata", "rede": "metro", "operadora": "Metrô", "tipo": "estatal", "cor": "#9EA4A6"},
+  {"id": "4", "nome": "Amarela", "rede": "metro", "operadora": "Motiva (ViaQuatro)", "tipo": "privada", "cor": "#F4C300", "concessao": "2010-05-25"},
+  {"id": "5", "nome": "Lilás", "rede": "metro", "operadora": "Motiva (ViaMobilidade 5 e 17)", "tipo": "privada", "cor": "#9B3894", "concessao": "2018-08-04"},
+  {"id": "6", "nome": "Laranja", "rede": "metro", "operadora": "LinhaUni", "tipo": "privada", "cor": "#F68B1F", "concessao": "2026-07-02"},
+  {"id": "17", "nome": "Ouro", "rede": "metro", "operadora": "Motiva (ViaMobilidade 5 e 17)", "tipo": "privada", "cor": "#C9A227", "concessao": "2026-03-31"},
+  {"id": "7", "nome": "Rubi", "rede": "trem", "operadora": "TIC Trens", "tipo": "privada", "cor": "#CA016B", "concessao": "2025-11-26"},
+  {"id": "8", "nome": "Diamante", "rede": "trem", "operadora": "ViaMobilidade 8 e 9", "tipo": "privada", "cor": "#97A098", "concessao": "2022-01-27"},
+  {"id": "9", "nome": "Esmeralda", "rede": "trem", "operadora": "ViaMobilidade 8 e 9", "tipo": "privada", "cor": "#01A9A7", "concessao": "2022-01-27"},
+  {"id": "10", "nome": "Turquesa", "rede": "trem", "operadora": "CPTM", "tipo": "estatal", "cor": "#049FC3"},
+  {"id": "11", "nome": "Coral", "rede": "trem", "operadora": "Trivia Trens", "tipo": "privada", "cor": "#F68368", "concessao": "2026-11-26"},
+  {"id": "12", "nome": "Safira", "rede": "trem", "operadora": "Trivia Trens", "tipo": "privada", "cor": "#133C8D", "concessao": "2026-11-26"},
+  {"id": "13", "nome": "Jade", "rede": "trem", "operadora": "Trivia Trens", "tipo": "privada", "cor": "#00B352", "concessao": "2026-10-26"}
+]

@@ -1,0 +1,57 @@
+{
+  "operadoras_por_periodo": {
+    "7": [
+      {"ate": "2025-11-25", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2025-11-26", "operadora": "TIC Trens", "tipo": "privada"}
+    ],
+    "8": [
+      {"ate": "2022-01-26", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2022-01-27", "operadora": "ViaMobilidade 8 e 9", "tipo": "privada"}
+    ],
+    "9": [
+      {"ate": "2022-01-26", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2022-01-27", "operadora": "ViaMobilidade 8 e 9", "tipo": "privada"}
+    ],
+    "11": [
+      {"ate": "2026-07-20", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-07-21", "ate": "2026-07-23", "operadora": "Trivia Trens", "tipo": "privada"},
+      {"desde": "2026-07-24", "ate": "2026-11-25", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-11-26", "operadora": "Trivia Trens", "tipo": "privada"}
+    ],
+    "12": [
+      {"ate": "2026-07-20", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-07-21", "ate": "2026-07-23", "operadora": "Trivia Trens", "tipo": "privada"},
+      {"desde": "2026-07-24", "ate": "2026-11-25", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-11-26", "operadora": "Trivia Trens", "tipo": "privada"}
+    ],
+    "13": [
+      {"ate": "2026-07-20", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-07-21", "ate": "2026-07-23", "operadora": "Trivia Trens", "tipo": "privada"},
+      {"desde": "2026-07-24", "ate": "2026-10-25", "operadora": "CPTM", "tipo": "estatal"},
+      {"desde": "2026-10-26", "operadora": "Trivia Trens", "tipo": "privada"}
+    ]
+  },
+  "globo_2026": {
+    "descricao": "Falhas nos trens metropolitanos em 2026 segundo levantamento da TV Globo (até o fim de novembro). Outras 11 afetaram mais de uma linha; total 197.",
+    "ate": "2026-11-27",
+    "meses": 10.9,
+    "fonte": {"titulo": "SpaceMoney (levantamento TV Globo)", "url": "https://www.spacemoney.com.br/noticias/falhas-linhas-8-9-11-mp-30-passagens"},
+    "por_linha": [
+      {"linha": "9", "falhas": 42, "operadora_no_ano": "ViaMobilidade"},
+      {"linha": "8", "falhas": 39, "operadora_no_ano": "ViaMobilidade"},
+      {"linha": "11", "falhas": 32, "operadora_no_ano": "CPTM na maior parte do ano"},
+      {"linha": "7", "falhas": 30, "operadora_no_ano": "TIC Trens"},
+      {"linha": "12", "falhas": 28, "operadora_no_ano": "CPTM na maior parte do ano"},
+      {"linha": "10", "falhas": 13, "operadora_no_ano": "CPTM"},
+      {"linha": "13", "falhas": 2, "operadora_no_ano": "CPTM até 25/10"}
+    ]
+  },
+  "antes_depois": {
+    "descricao": "Média mensal de falhas no último período da CPTM e no primeiro período da concessionária.",
+    "linhas": [
+      {"slug": "l89", "rotulo": "Linhas 8 e 9", "operadora": "ViaMobilidade", "antes": 19, "meses_antes": 12, "periodo_antes": "CPTM, jan/2021–jan/2022", "depois": 132, "meses_depois": 12, "periodo_depois": "ViaMobilidade, jan/2022–jan/2023", "estimativa": false, "fonte": {"titulo": "Mobilidade Sampa (levantamento TV Globo)", "url": "https://mobilidadesampa.com.br/2023/01/viamobilidade-completa-um-ano-a-frente-das-linhas-8-e-9/"}},
+      {"slug": "l7", "rotulo": "Linha 7", "operadora": "TIC Trens", "antes": 3, "meses_antes": 6, "periodo_antes": "CPTM, 1º semestre de 2025", "depois": 21, "meses_depois": 6, "periodo_depois": "TIC Trens, 1º semestre de 2026", "estimativa": false, "fonte": {"titulo": "Metrô CPTM (levantamento TV Globo)", "url": "https://www.metrocptm.com.br/transicao-de-concessoes-concentra-aumento-das-falhas-na-rede-sobre-trilhos-de-sp/"}},
+      {"slug": "l1112", "rotulo": "Linhas 11 e 12", "operadora": "Trivia Trens", "antes": 56, "meses_antes": 10.7, "periodo_antes": "CPTM, 2026 (cerca de 326 dias)", "depois": 10, "meses_depois": 0.5, "periodo_depois": "Trivia Trens, cerca de 15 dias", "estimativa": true, "fonte": {"titulo": "Contagem própria a partir da imprensa", "url": "https://diariodotransporte.com.br/2026/12/05/especial-concessoes-de-trens-e-metro-em-sao-paulo-o-passageiro-nao-pode-continuar-pagando-pela-sucessao-de-falhas-falta-de-transparencia-e-riscos-a-seguranca/"}}
+    ]
+  }
+}

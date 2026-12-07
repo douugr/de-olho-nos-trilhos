@@ -1,0 +1,17 @@
+{
+  "data": "2026-12-07",
+  "gerado_em": "2026-12-07T11:30-03:00",
+  "hora_corte": "11h30",
+  "resumo": "Manhã difícil nas linhas privadas: quatro ocorrências na ViaMobilidade e na Trivia Trens antes das 9h. No domingo, falhas nas linhas 9 e 1.",
+  "ontem_data": "2026-12-06",
+  "ontem": [
+    {"linhas": ["9"], "operadora": "ViaMobilidade", "descricao": "Falha de sinalização perto de Jurubatuba amplia intervalos de Osasco a Varginha (desde 7h15).", "fonte": {"titulo": "Metrô CPTM", "url": "https://www.metrocptm.com.br/linha-9-esmeralda-funciona-com-maiores-intervalos-devido-falha-neste-domingo-6/"}},
+    {"linhas": ["1"], "operadora": "Metrô", "descricao": "Falha em trem na estação Carandiru reduz velocidade (por volta das 16h).", "fonte": {"titulo": "Metrô CPTM", "url": "https://www.metrocptm.com.br/falha-em-trem-afeta-circulacao-na-linha-1-azul-do-metro-neste-domingo/"}}
+  ],
+  "manha": [
+    {"linhas": ["11"], "operadora": "Trivia Trens", "descricao": "Caos em Guaianases a partir das 6h30; passageiros relatam fogo e fumaça em trem, sem informação da concessionária.", "fonte": {"titulo": "Metrô CPTM", "url": "https://www.metrocptm.com.br/passageiros-da-linha-11-coral-enfrentam-caos-em-guaianases-nesta-segunda-7/"}},
+    {"linhas": ["8"], "operadora": "ViaMobilidade", "descricao": "Falha de sinalização entre Antônio João e Jandira (6h35).", "fonte": {"titulo": "Metrô CPTM", "url": "https://www.metrocptm.com.br/falha-na-sinalizacao-afeta-circulacao-de-trens-na-linha-8-diamante-nesta-segunda-feira-7/"}},
+    {"linhas": ["9"], "operadora": "ViaMobilidade", "descricao": "Queda de árvore entre Berrini e Vila Olímpia (6h47); normalizado por volta das 8h30.", "fonte": {"titulo": "Metrô CPTM", "url": "https://www.metrocptm.com.br/queda-de-arvore-afeta-circulacao-de-trens-na-linha-9-esmeralda-nesta-segunda-feira-7/"}},
+    {"linhas": ["9"], "operadora": "ViaMobilidade", "descricao": "Falha de tração em trem entre Ceasa e Presidente Altino; passageiros transferidos.", "fonte": {"titulo": "Hora de S. Paulo", "url": "https://horasp.com.br/linha-9-tem-novo-problema-e-passageiros-enfrentam-maiores-intervalos/"}}
+  ]
+}

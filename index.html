@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Olho nos Trilhos · trens e metrô de SP</title>
+  <meta name="description" content="Situação diária dos trens e do metrô de São Paulo e histórico de falhas por operadora, estatais e privadas.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <h1>De Olho nos Trilhos</h1>
+      <p class="sub">Situação dos trens e do metrô de São Paulo e o histórico de falhas de cada operadora, estatal ou privada.</p>
+      <p class="verificado" id="verificado">Carregando…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="boletim" class="bloco boletim" hidden>
+      <h2>Boletim do dia</h2>
+      <div id="boletim-conteudo"></div>
+    </section>
+
+    <section class="bloco">
+      <h2>Agora</h2>
+      <p class="nota">Leitura automática a cada 30 minutos nas páginas oficiais. Linhas sem página de status pública mostram as notícias das últimas horas.</p>
+      <div id="agora"></div>
+    </section>
+
+    <section class="bloco">
+      <h2>Ocorrências</h2>
+      <div class="filtros" role="group" aria-label="Filtrar ocorrências">
+        <button class="chip ativo" data-tipo="todas">Todas</button>
+        <button class="chip" data-tipo="estatal">Estatais</button>
+        <button class="chip" data-tipo="privada">Privadas</button>
+        <select id="filtro-linha" aria-label="Linha"><option value="">Todas as linhas</option></select>
+      </div>
+      <ol id="ocorrencias" class="lista"></ol>
+      <button id="mais" class="mais" hidden>Mostrar mais</button>
+    </section>
+
+    <section class="bloco">
+      <h2>Comparações</h2>
+      <h3>Antes e depois da concessão</h3>
+      <div id="grafico-concessao" class="grafico"></div>
+      <h3>Falhas em 2026 por linha</h3>
+      <div id="grafico-2026" class="grafico"></div>
+      <h3>Desde o início do monitoramento</h3>
+      <div id="monitoramento"></div>
+    </section>
+
+    <section class="bloco sobre">
+      <h2>Sobre os dados</h2>
+      <ul>
+        <li><strong>Agora:</strong> lido do <a href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/">Direto do Metrô</a> (linhas 1, 2, 3, 4, 5, 15 e 17) e do site da <a href="https://www.tictrens.com.br/">TIC Trens</a> (Linha 7). CPTM, ViaMobilidade, Trivia e LinhaUni não publicam status em página aberta; para essas linhas usamos o feed do <a href="https://diariodostrilhos.com/">Diário dos Trilhos</a>.</li>
+        <li><strong>Ocorrências e boletim:</strong> consolidados todo dia por volta das 7h30 por um agente (Claude), que cruza o registro automático com a imprensa e cita a fonte de cada falha.</li>
+        <li><strong>Comparações:</strong> levantamentos da TV Globo e contagem própria. A média mensal antes e depois da concessão compara janelas diferentes em cada linha; os detalhes estão no <a href="https://github.com/douugr/de-olho-nos-trilhos#metodologia">README</a>.</li>
+        <li>As ocorrências de 2026 anteriores a 07/12 são uma seleção dos casos de maior repercussão, não a lista completa.</li>
+      </ul>
+      <p class="nota">Projeto independente, sem vínculo com as operadoras. Código e dados no <a href="https://github.com/douugr/de-olho-nos-trilhos">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
