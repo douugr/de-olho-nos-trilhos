@@ -345,6 +345,18 @@
       <div style="overflow-x:auto"><table class="tabela"><thead><tr><th>Linha</th><th class="so-largo">Operadora</th><th class="so-largo">Tipo</th><th class="num">Ocorrências</th><th class="num">Horas fora do normal</th></tr></thead><tbody>${corpo}</tbody></table></div>`;
   }
 
+  // ---------- Horários de atualização (aba Comparações) ----------
+  function renderAtualizacoes(atual, boletim) {
+    const agente = boletim?.gerado_em ? horaBR(boletim.gerado_em) : null;
+    const coletor = atual?.verificado_em ? horaBR(atual.verificado_em) : null;
+    const quando = (txt) => txt ? `${txt.slice(0, 5)} às ${txt.slice(-5)}` : "ainda não rodou";
+    $("#atualizacao-comparacoes").innerHTML = `
+      <div><strong>Agente diário</strong><span>todo dia por volta das 7h30</span><span>Última vez: ${quando(agente)}</span></div>
+      <div><strong>Coletor automático</strong><span>a cada 30 minutos</span><span>Última vez: ${quando(coletor)}</span></div>`;
+    $("#atualiza-2026").textContent = `Barras da Trivia Trens: atualizadas pelo agente diário (última vez ${quando(agente)}). Demais barras: levantamento da TV Globo até 27/11, não mudam.`;
+    $("#atualiza-monitoramento").textContent = `Ocorrências: agente diário (última vez ${quando(agente)}). Horas fora do normal: coletor automático (última leitura ${quando(coletor)}).`;
+  }
+
   // ---------- Início ----------
   async function iniciar() {
     abrirAba();
@@ -360,6 +372,7 @@
     renderFontes(fontes);
     renderAgora(linhas, atual, noticias);
     renderBoletim(boletim);
+    renderAtualizacoes(atual, boletim);
     renderOcorrencias(lista, linhasPorId);
     const desenharGraficos = () => { graficoConcessao(refs?.antes_depois); grafico2026(refs?.periodos_2026, linhasPorId); };
     let ultimaLargura = 0;

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261207h">
+  <link rel="stylesheet" href="assets/style.css?v=20261207i">
 </head>
 <body>
   <header class="topo">
@@ -84,18 +84,22 @@
 
     <!-- COMPARAÇÕES -->
     <section id="aba-comparacoes" class="aba" role="tabpanel" aria-label="Comparações" hidden>
+      <div class="atualizacao" id="atualizacao-comparacoes"></div>
       <article class="bloco">
         <h2>Antes e depois da concessão</h2>
         <p class="nota">Média mensal de falhas no último período da CPTM e no primeiro período da concessionária, na mesma linha.</p>
+        <p class="quando-atualiza">Dados históricos, não mudam.</p>
         <div id="grafico-concessao" class="grafico"></div>
       </article>
       <article class="bloco">
         <h2>Falhas em 2026 por linha e operadora</h2>
         <p class="nota">Média mensal de falhas. Nas linhas que mudaram de operadora, o período da CPTM e o da concessionária aparecem separados.</p>
+        <p class="quando-atualiza" id="atualiza-2026"></p>
         <div id="grafico-2026" class="grafico"></div>
       </article>
       <article class="bloco">
         <h2>Desde o início do monitoramento</h2>
+        <p class="quando-atualiza" id="atualiza-monitoramento"></p>
         <div id="monitoramento"></div>
         <p class="nota">Fontes: <a href="https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/ocorrencias.json">ocorrências registradas</a> (cada uma com o link da notícia ou nota oficial, na aba <a href="#ocorrencias">Ocorrências</a>) e <a href="https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/status/eventos.jsonl">registro automático de status</a> (horas fora do normal).</p>
       </article>
@@ -121,6 +125,6 @@
     </section>
   </main>
 
-  <script src="assets/app.js?v=20261207h"></script>
+  <script src="assets/app.js?v=20261207i"></script>
 </body>
 </html>

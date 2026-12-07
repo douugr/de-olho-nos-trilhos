@@ -144,6 +144,14 @@ select { font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 10p
 .sentinela { height: 1px; }
 
 /* ---------- Comparações ---------- */
+.atualizacao { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.atualizacao div { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 16px; display: flex; flex-direction: column; }
+.atualizacao strong { font-family: var(--display); font-size: 1.2rem; }
+.atualizacao span { font-size: 0.88rem; color: var(--suave); }
+.atualizacao span:last-child { color: var(--texto); }
+.quando-atualiza { margin: 0 0 12px; font-size: 0.85rem; color: var(--suave); padding-left: 22px; position: relative; }
+.quando-atualiza::before { content: ""; position: absolute; left: 0; top: 0.15em; width: 14px; height: 14px; border: 2px solid var(--suave); border-radius: 50%;
+  background: linear-gradient(var(--suave), var(--suave)) 6px 2px / 2px 6px no-repeat, linear-gradient(var(--suave), var(--suave)) 6px 6px / 4px 2px no-repeat; }
 .bloco { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; margin: 0 0 18px; }
 .bloco h2 { margin: 0 0 6px; font-size: 1.55rem; }
 .grafico svg { display: block; max-width: 100%; height: auto; }
@@ -184,6 +192,7 @@ select { font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 10p
   .quando .hora { display: inline; }
   .quando .hora::before { content: ", "; }
   .so-largo { display: none; }
+  .atualizacao { grid-template-columns: 1fr; }
   .so-celular { display: block; font-size: 0.78rem; color: var(--suave); }
   .fontes-lista li { grid-template-columns: 1fr; gap: 0; }
   .filtros-fixos { top: 44px; margin: 0 -18px; padding: 8px 18px; }
