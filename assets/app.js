@@ -224,24 +224,37 @@
     const el = $("#grafico-2026");
     if (!dados || !el.offsetParent) return;
     const W = largura(el), estreito = W < 560;
-    const rows = dados.por_linha, vmax = Math.max(...rows.map((r) => r.falhas));
-    const x0 = estreito ? 0 : 230, x1 = W - 34, bh = 20, passo = estreito ? 58 : 36;
-    const H = rows.length * passo + 4;
-    const barras = rows.map((r, i) => {
-      const l = linhasPorId[r.linha], yb = i * passo + (estreito ? 30 : 4), w = ((x1 - x0) * r.falhas) / vmax;
-      const privada = /ViaMobilidade|TIC/.test(r.operadora_no_ano);
-      const ly = estreito ? i * passo + 14 : yb + 9;
-      return `<g>
-        <rect x="0" y="${ly - 10}" width="5" height="${estreito ? 14 : 28}" fill="${esc(l?.cor)}"/>
-        <text x="11" y="${ly}">Linha ${esc(r.linha)}-${esc(l?.nome)}${estreito ? ` <tspan class="suave" font-size="11">· ${esc(r.operadora_no_ano)}</tspan>` : ""}</text>
-        ${estreito ? "" : `<text x="11" y="${ly + 15}" class="suave" font-size="11">${esc(r.operadora_no_ano)}</text>`}
-        <rect x="${x0 + (estreito ? 11 : 0)}" y="${yb}" width="${w}" height="${bh}" rx="3" fill="${privada ? "var(--acento)" : "var(--cinza)"}"><title>${r.falhas} falhas</title></rect>
-        <text x="${x0 + (estreito ? 11 : 0) + w + 6}" y="${yb + 15}" font-weight="600">${r.falhas}</text>
-      </g>`;
+    const rows = dados.linhas.map((r) => ({ ...r, meses: r.dias / 30.44, taxa: r.falhas / (r.dias / 30.44) }));
+    const vmax = Math.max(...rows.map((r) => r.taxa));
+    const x0 = estreito ? 11 : 250, x1 = W - (estreito ? 150 : 210), bh = 18;
+    let y = 4, linhaAnterior = null;
+    const faixas = [];
+    const partes = rows.map((r) => {
+      const l = linhasPorId[r.linha], novaLinha = r.linha !== linhaAnterior;
+      if (novaLinha && linhaAnterior !== null) { faixas.at(-1).y1 = y; y += 12; }
+      if (novaLinha) faixas.push({ cor: l?.cor, y0: y, y1: y });
+      linhaAnterior = r.linha;
+      let rotulo = "";
+      if (estreito) {
+        if (novaLinha) { rotulo += `<text x="11" y="${y + 13}" font-weight="600">Linha ${esc(r.linha)}-${esc(l?.nome)}</text>`; y += 20; }
+        rotulo += `<text x="11" y="${y + 11}" class="suave" font-size="11">${esc(r.operadora)} · ${esc(r.periodo)}</text>`; y += 16;
+      } else {
+        rotulo = `${novaLinha ? `<text x="11" y="${y + 9}" font-weight="600">Linha ${esc(r.linha)}-${esc(l?.nome)}</text>` : ""}
+          <text x="11" y="${y + (novaLinha ? 24 : 13)}" class="suave" font-size="11">${esc(r.operadora)} · ${esc(r.periodo)}</text>`;
+      }
+      const yb = y, w = Math.max(2, ((x1 - x0) * r.taxa) / vmax);
+      const cor = r.tipo === "estatal" ? "var(--cinza)" : "var(--acento)";
+      const barra = `<rect x="${x0}" y="${yb}" width="${w}" height="${bh}" rx="3" fill="${cor}" ${r.estimativa ? 'fill-opacity="0.45" stroke="var(--acento)" stroke-dasharray="4 3"' : ""}>
+          <title>${esc(r.operadora)}, ${esc(r.periodo)}: ${r.falhas} falhas em ${num(r.meses)} meses</title></rect>
+        <text x="${x0 + w + 6}" y="${yb + 13}"><tspan font-weight="600">${num(r.taxa)}/mês</tspan><tspan class="suave" font-size="11"> · ${r.falhas} em ${r.meses < 1 ? `${r.dias} dias` : `${num(r.meses)} meses`}${r.estimativa && !estreito ? " (estimativa)" : ""}</tspan></text>`;
+      y += estreito ? bh + 6 : (novaLinha ? 34 : 26);
+      return `<g>${rotulo}${barra}</g>`;
     }).join("");
-    el.innerHTML = `<p class="legenda"><span class="ponto azul"></span>Concessionária o ano todo <span class="ponto cinza"></span>CPTM o ano todo ou na maior parte dele</p>
-      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Falhas em 2026 por linha">${barras}</svg>
-      <p class="nota">${esc(dados.descricao)} Fonte: <a href="${esc(dados.fonte.url)}">${esc(dados.fonte.titulo)}</a>.</p>`;
+    if (faixas.length) faixas.at(-1).y1 = y;
+    const listras = faixas.map((f) => `<rect x="0" y="${f.y0}" width="5" height="${Math.max(4, f.y1 - f.y0 - 6)}" fill="${esc(f.cor)}"/>`).join("");
+    el.innerHTML = `<p class="legenda"><span class="ponto azul"></span>Concessionária <span class="ponto cinza"></span>CPTM (estatal) · barras claras e tracejadas: poucos dias de operação</p>
+      <svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="Média mensal de falhas em 2026 por linha e operadora">${listras}${partes}</svg>
+      <p class="nota">${esc(dados.nota_metodo)} Fonte: <a href="${esc(dados.fonte.url)}">${esc(dados.fonte.titulo)}</a>.</p>`;
   }
 
   // ---------- Monitoramento ----------
@@ -298,7 +311,7 @@
     renderAgora(linhas, atual, noticias);
     renderBoletim(boletim);
     renderOcorrencias(lista, linhasPorId);
-    const desenharGraficos = () => { graficoConcessao(refs?.antes_depois); grafico2026(refs?.globo_2026, linhasPorId); };
+    const desenharGraficos = () => { graficoConcessao(refs?.antes_depois); grafico2026(refs?.periodos_2026, linhasPorId); };
     let ultimaLargura = 0;
     const talvezRedesenhar = () => {
       const w = $("#grafico-concessao").clientWidth;

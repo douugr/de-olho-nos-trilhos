@@ -43,6 +43,15 @@ Para cada falha nova (confira antes se já existe a mesma data + linha + causa),
 - Escreva com suas palavras; nunca copie parágrafos das notícias.
 - Toda ocorrência precisa de uma fonte com link. Sem fonte confiável, não registre.
 
+## 3b. Atualizar `periodos_2026` em `data/referencias.json`
+
+Nas linhas da Trivia Trens (11, 12 e 13), as linhas com `"operadora": "Trivia Trens"` somam os dias de operação da concessionária:
+
+- `falhas`: some as ocorrências novas daquela linha registradas no passo 3 (a mesma falha pode contar em mais de uma linha).
+- `dias`: some 1 por dia que passou desde a última atualização.
+- `periodo`: atualize a data final (ex.: `21–23/07 e 26/11–08/12`).
+- Quando passar de 60 dias, troque `estimativa` para `false`.
+
 ## 4. Escrever o boletim
 
 Crie `data/boletins/HOJE.json` e copie o mesmo conteúdo para `data/boletins/ultimo.json`:
@@ -64,7 +73,7 @@ Use a operadora **da data da falha** (ver `operadoras_por_periodo` em `data/refe
 ## 5. Conferir e publicar
 
 1. Rode `python scripts/validar.py`. Corrija até sair sem erros.
-2. Faça commit só de `data/ocorrencias.json`, `data/boletins/` e `data/meta.json`, com a mensagem `boletim: DD/MM`.
+2. Faça commit só de `data/ocorrencias.json`, `data/referencias.json`, `data/boletins/` e `data/meta.json`, com a mensagem `boletim: DD/MM`.
 3. `git pull --rebase` (o coletor também faz commits) e `git push origin main`. Se houver conflito, mantenha as duas versões dos arquivos de status e refaça o push.
 
 ## 6. Avisar
