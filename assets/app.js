@@ -119,38 +119,58 @@
       .sort((a, b) => (b.data + (b.inicio || "")).localeCompare(a.data + (a.inicio || "")));
   }
 
+  const hojeSP = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+
   function renderOcorrencias(lista, linhasPorId) {
     const LOTE = 20;
-    let tipo = "todas", soGraves = false, linha = "", filtradas = [], mostradas = 0;
-    const sel = $("#filtro-linha"), ol = $("#ocorrencias");
-    Object.values(linhasPorId).forEach((l) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(l.id)}">Linha ${esc(l.id)}-${esc(l.nome)}</option>`));
+    let tipo = "todas", soGraves = false, linha = "", mes = "", anteriores = [], mostradas = 0;
+    const selLinha = $("#filtro-linha"), selMes = $("#filtro-mes"), ol = $("#ocorrencias");
+    Object.values(linhasPorId).forEach((l) => selLinha.insertAdjacentHTML("beforeend", `<option value="${esc(l.id)}">Linha ${esc(l.id)}-${esc(l.nome)}</option>`));
+    [...new Set(lista.map((o) => o.data.slice(0, 7)))].sort().reverse().forEach((m) => {
+      const n = lista.filter((o) => o.data.startsWith(m)).length;
+      selMes.insertAdjacentHTML("beforeend", `<option value="${m}">${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)} (${n})</option>`);
+    });
 
-    const linhaHTML = (o) => {
+    const itemHTML = (o, comData = true) => {
       const pills = o.linhas.map((id) => `<span class="pill" style="--cor:${esc(linhasPorId[id]?.cor)}">${esc(id)}</span>`).join("");
       const ops = [...new Set(o.ops.map((x) => x.operadora))].join(", ");
-      return `<li><div class="quando">${dataBR(o.data)}${o.inicio ? `<span class="hora">${esc(o.inicio)}</span>` : ""}</div><div>
+      const quando = comData ? `${dataBR(o.data)}${o.inicio ? `<span class="hora">${esc(o.inicio)}</span>` : ""}` : esc(o.inicio || "—");
+      return `<li><div class="quando">${quando}</div><div>
         <div class="tags">${pills}<span class="pill tipo">${esc(TIPO_TEXTO[o.tipo] || o.tipo)}</span>${o.gravidade === "alta" ? '<span class="pill alta">grave</span>' : ""}</div>
         <div>${esc(o.descricao)}</div>
         <div class="fonte">${esc(ops)}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</div></div></li>`;
     };
     const carregarMais = () => {
-      if (mostradas >= filtradas.length) return;
-      const lote = filtradas.slice(mostradas, mostradas + LOTE);
-      let mes = mostradas ? filtradas[mostradas - 1].data.slice(0, 7) : "";
+      if (mostradas >= anteriores.length) return;
+      const lote = anteriores.slice(mostradas, mostradas + LOTE);
+      let mesAtual = mostradas ? anteriores[mostradas - 1].data.slice(0, 7) : "";
       ol.insertAdjacentHTML("beforeend", lote.map((o) => {
-        const m = o.data.slice(0, 7), cab = m !== mes ? `<li class="mes">${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}</li>` : "";
-        mes = m; return cab + linhaHTML(o);
+        const m = o.data.slice(0, 7), cab = !mes && m !== mesAtual ? `<li class="mes">${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}</li>` : "";
+        mesAtual = m; return cab + itemHTML(o);
       }).join(""));
       mostradas += lote.length;
-      // Se a lista ainda não encheu a tela, continua carregando.
       requestAnimationFrame(() => {
         if (!$("#aba-ocorrencias").hidden && $("#sentinela").getBoundingClientRect().top < innerHeight + 400) carregarMais();
       });
     };
     const filtrar = () => {
-      filtradas = lista.filter((o) => (tipo === "todas" || o.tipos.includes(tipo)) && (!linha || o.linhas.includes(linha)) && (!soGraves || o.gravidade === "alta"));
-      mostradas = 0; ol.innerHTML = filtradas.length ? "" : '<li class="vazio nota">Nenhuma ocorrência com esse filtro.</li>';
-      $("#contagem").textContent = `${filtradas.length} ${filtradas.length === 1 ? "ocorrência" : "ocorrências"}`;
+      const hoje = hojeSP();
+      const passa = (o) => (tipo === "todas" || o.tipos.includes(tipo)) && (!linha || o.linhas.includes(linha)) && (!soGraves || o.gravidade === "alta");
+      const filtradas = lista.filter(passa);
+
+      // Hoje: só aparece quando nenhum mês está escolhido ou quando o mês escolhido é o atual.
+      const mostrarHoje = !mes || mes === hoje.slice(0, 7);
+      const deHoje = filtradas.filter((o) => o.data === hoje);
+      $("#bloco-hoje").hidden = !mostrarHoje;
+      $("#titulo-hoje").textContent = `Hoje, ${dataBR(hoje).slice(0, 5)} · ${deHoje.length} ${deHoje.length === 1 ? "ocorrência" : "ocorrências"}`;
+      $("#ocorrencias-hoje").innerHTML = deHoje.length ? deHoje.map((o) => itemHTML(o, false)).join("")
+        : '<li class="vazio nota">Nenhuma ocorrência registrada hoje até agora.</li>';
+
+      anteriores = filtradas.filter((o) => o.data !== hoje && (!mes || o.data.startsWith(mes)));
+      $("#titulo-anteriores").textContent = mes ? `${MESES[+mes.slice(5) - 1]} de ${mes.slice(0, 4)}` : "Ocorrências anteriores";
+      $("#contagem").textContent = `${anteriores.length} ${anteriores.length === 1 ? "ocorrência" : "ocorrências"}`;
+      mostradas = 0;
+      ol.innerHTML = anteriores.length ? "" : '<li class="vazio nota">Nenhuma ocorrência com esse filtro.</li>';
       carregarMais();
     };
     document.querySelectorAll(".chip[data-tipo]").forEach((b) => b.addEventListener("click", () => {
@@ -159,7 +179,8 @@
     }));
     const graves = $(".chip[data-grave]");
     graves.addEventListener("click", () => { soGraves = !soGraves; graves.classList.toggle("ativo", soGraves); filtrar(); });
-    sel.addEventListener("change", () => { linha = sel.value; filtrar(); });
+    selLinha.addEventListener("change", () => { linha = selLinha.value; filtrar(); });
+    selMes.addEventListener("change", () => { mes = selMes.value; filtrar(); });
     new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting) && !$("#aba-ocorrencias").hidden) carregarMais(); }, { rootMargin: "400px" })
       .observe($("#sentinela"));
     window.addEventListener("aba", () => { if (!$("#aba-ocorrencias").hidden) carregarMais(); });

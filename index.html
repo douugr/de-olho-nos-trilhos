@@ -59,8 +59,18 @@
           <button class="chip" data-tipo="privada">Privadas</button>
           <button class="chip" data-grave="1">Só graves</button>
           <select id="filtro-linha" aria-label="Linha"><option value="">Todas as linhas</option></select>
+          <select id="filtro-mes" aria-label="Mês"><option value="">Todos os meses</option></select>
         </div>
-        <p class="nota" id="contagem"></p>
+      </div>
+
+      <article class="bloco hoje" id="bloco-hoje">
+        <h2 id="titulo-hoje">Hoje</h2>
+        <ol id="ocorrencias-hoje" class="lista"></ol>
+      </article>
+
+      <div class="cabeca-secao">
+        <h2 id="titulo-anteriores">Ocorrências anteriores</h2>
+        <span class="nota" id="contagem"></span>
       </div>
       <ol id="ocorrencias" class="lista"></ol>
       <div id="sentinela" class="sentinela" aria-hidden="true"></div>

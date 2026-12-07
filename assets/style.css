@@ -109,8 +109,12 @@ select { font: inherit; font-size: 0.85rem; padding: 4px 8px; border-radius: 8px
 
 /* Ocorrências */
 .filtros-fixos { position: sticky; top: 45px; z-index: 5; background: var(--fundo); padding: 8px 0 4px; }
-.filtros-fixos .nota { margin: 0 0 4px; }
-#aba-ocorrencias .lista { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 0 14px; }
+#ocorrencias { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 0 14px; }
+.hoje { border-left: 4px solid var(--acento); margin-top: 8px; }
+.hoje h2 { font-size: 1.05rem; }
+.hoje .lista li:first-child { border-top: none; }
+.cabeca-secao { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 22px 0 8px; }
+.cabeca-secao h2 { margin: 0; font-size: 1.05rem; }
 .lista li.mes { display: block; border-top: none; padding: 14px 0 4px; font-weight: 600; font-size: 0.85rem; color: var(--suave); text-transform: uppercase; letter-spacing: 0.05em; }
 .lista li.vazio { display: block; }
 .sentinela { height: 1px; }
