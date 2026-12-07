@@ -1,0 +1,96 @@
+{
+ "verificado_em": "2026-12-07T11:17-03:00",
+ "linhas": {
+  "1": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "2": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "3": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "15": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "4": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "5": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "6": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "17": {
+   "status": "Operação Transitória",
+   "nivel": "informativo",
+   "fonte": "Direto do Metrô",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "7": {
+   "status": "Operação Normal",
+   "nivel": "normal",
+   "fonte": "TIC Trens",
+   "desde": "2026-12-07T11:17-03:00"
+  },
+  "8": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "9": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "10": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "11": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "12": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  },
+  "13": {
+   "status": null,
+   "nivel": "sem_fonte",
+   "fonte": null,
+   "desde": null
+  }
+ },
+ "erros": {}
+}
