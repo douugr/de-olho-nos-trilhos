@@ -14,7 +14,7 @@ Use todas estas fontes e cruze as informações:
 
 1. **Registro automático** — `data/status/eventos.jsonl`: mudanças de status lidas pelo GitHub Actions (todas as linhas com fonte ativa; veja o campo `fonte` e as `divergencias` em `data/status/atual.json`). Junte eventos seguidos fora do normal numa única ocorrência, com início e fim.
 2. **Feed** — `data/feed/noticias.json`: itens do Diário dos Trilhos com `possivel_falha: true` no período. Abra o link quando precisar de detalhes.
-3. **Busca na web** — pesquise as falhas de ONTEM e de HOJE em todas as linhas, cobrindo trens (7 a 13) e metrô (1 a 6, 15 e 17). Fontes preferidas: metrocptm.com.br, diariodotransporte.com.br, viatrolebus.com.br, diariodostrilhos.com, g1, Estadão, Folha, notas das operadoras.
+3. **Busca na web** — pesquise as falhas de ONTEM e de HOJE em todas as linhas, cobrindo trens (7 a 13) e metrô (1 a 6, 15 e 17). Use as fontes do grupo `agente` em `data/fontes.json`. Se precisar usar uma fonte que não está lá, acrescente-a nesse grupo (nome, url e detalhe) e atualize `atualizado_em`: a aba Sobre lista exatamente esse arquivo.
 
 Não conte como falha: obras e manutenções programadas avisadas com antecedência, operação especial de eventos e encerramento normal do horário.
 
@@ -73,7 +73,7 @@ Use a operadora **da data da falha** (ver `operadoras_por_periodo` em `data/refe
 ## 5. Conferir e publicar
 
 1. Rode `python scripts/validar.py`. Corrija até sair sem erros.
-2. Faça commit só de `data/ocorrencias.json`, `data/referencias.json`, `data/boletins/` e `data/meta.json`, com a mensagem `boletim: DD/MM`.
+2. Faça commit só de `data/ocorrencias.json`, `data/referencias.json`, `data/fontes.json`, `data/boletins/` e `data/meta.json`, com a mensagem `boletim: DD/MM`.
 3. `git pull --rebase` (o coletor também faz commits) e `git push origin main`. Se houver conflito, mantenha as duas versões dos arquivos de status e refaça o push.
 
 ## 6. Avisar

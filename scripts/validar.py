@@ -43,6 +43,12 @@ def main() -> int:
         if not str(fonte.get("url", "")).startswith("http"):
             erros.append(f"{onde}: fonte sem URL")
 
+    fontes = json.loads((DADOS / "fontes.json").read_text(encoding="utf-8"))
+    for g in fontes.get("grupos", []):
+        for f in g.get("fontes", []):
+            if not str(f.get("url", "")).startswith("http") or not f.get("nome"):
+                erros.append(f"fontes.json ({g.get('id')}): fonte sem nome ou URL: {f}")
+
     for arq in sorted((DADOS / "boletins").glob("*.json")):
         try:
             b = json.loads(arq.read_text(encoding="utf-8"))

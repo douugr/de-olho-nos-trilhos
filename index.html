@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>De Olho nos Trilhos · trens e metrô de SP</title>
   <meta name="description" content="Situação diária dos trens e do metrô de São Paulo e histórico de falhas por operadora, estatais e privadas.">
-  <link rel="stylesheet" href="assets/style.css?v=20261207d">
+  <link rel="stylesheet" href="assets/style.css?v=20261207f">
 </head>
 <body>
   <header class="topo">
@@ -31,6 +31,7 @@
 
       <div id="agora"></div>
       <p class="nota" id="verificado">Carregando…</p>
+      <p class="nota">Cada cartão mostra a fonte da leitura. Lista completa de fontes na aba <a href="#sobre">Sobre</a>.</p>
     </section>
 
     <!-- BOLETIM -->
@@ -47,6 +48,7 @@
         </div>
       </article>
       <p class="nota" id="boletim-vazio" hidden>O primeiro boletim sai às 7h30.</p>
+      <p class="nota" id="boletim-fontes"></p>
       <p class="nota">O boletim é preparado todo dia por volta das 7h30 por um agente (Claude), que junta o registro automático das linhas com as notícias e cita a fonte de cada falha.</p>
     </section>
 
@@ -91,6 +93,7 @@
       <article class="bloco">
         <h2>Desde o início do monitoramento</h2>
         <div id="monitoramento"></div>
+        <p class="nota">Fontes: <a href="https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/ocorrencias.json">ocorrências registradas</a> (cada uma com o link da notícia ou nota oficial, na aba <a href="#ocorrencias">Ocorrências</a>) e <a href="https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/status/eventos.jsonl">registro automático de status</a> (horas fora do normal).</p>
       </article>
     </section>
 
@@ -98,16 +101,8 @@
     <section id="aba-sobre" class="aba" role="tabpanel" aria-label="Sobre" hidden>
       <article class="bloco">
         <h2>De onde vêm os dados</h2>
-        <dl class="fontes">
-          <dt>Situação agora</dt>
-          <dd>Leitura automática a cada 30 minutos, por ordem de prioridade: <a href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/">Direto do Metrô</a> (linhas 1, 2, 3, 4, 5, 15 e 17), site da <a href="https://www.tictrens.com.br/">TIC Trens</a> (Linha 7), <a href="https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/">página de status da ARTESP</a> (linhas 6, 8, 9, 11, 12 e 13) e site da ViaMobilidade, como reserva. A Linha 10 (CPTM) ainda não tem fonte automática.</dd>
-          <dt>Notícias</dt>
-          <dd>Feed do <a href="https://diariodostrilhos.com/">Diário dos Trilhos</a>, lido junto com o status.</dd>
-          <dt>Ocorrências e boletim</dt>
-          <dd>Consolidados todo dia por volta das 7h30 por um agente (Claude), que cruza o registro automático com a imprensa e cita a fonte de cada falha.</dd>
-          <dt>Comparações</dt>
-          <dd>Levantamentos da TV Globo e contagem própria.</dd>
-        </dl>
+        <p class="nota">Toda informação exibida no site aponta para a sua fonte. Esta é a lista completa das fontes usadas pelo coletor automático e pelo agente diário.</p>
+        <div id="lista-fontes"></div>
       </article>
       <article class="bloco">
         <h2>Como ler os números</h2>
@@ -122,6 +117,6 @@
     </section>
   </main>
 
-  <script src="assets/app.js?v=20261207d"></script>
+  <script src="assets/app.js?v=20261207f"></script>
 </body>
 </html>

@@ -28,6 +28,9 @@ A Linha 10 (CPTM) ainda não tem fonte automática de status; ela aparece pelo f
 
 ## Dados
 
+A lista completa de fontes (coletor, agente diário e levantamentos) fica em `data/fontes.json` e é exibida na aba Sobre.
+
+
 | Arquivo | Conteúdo |
 | --- | --- |
 | `data/linhas.json` | Linhas, operadora atual, estatal ou privada, cor |

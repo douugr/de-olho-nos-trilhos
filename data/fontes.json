@@ -1,0 +1,175 @@
+{
+  "atualizado_em": "2026-12-07",
+  "grupos": [
+    {
+      "id": "status",
+      "titulo": "Situação das linhas",
+      "como": "Lidas automaticamente pelo coletor (GitHub Actions) a cada 30 minutos, nesta ordem de prioridade. A primeira fonte que traz a linha é a exibida; discordâncias entre fontes ficam registradas.",
+      "fontes": [
+        {
+          "nome": "Direto do Metrô",
+          "url": "https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/",
+          "detalhe": "Página oficial do Metrô de São Paulo. Linhas 1, 2, 3, 4, 5, 15 e 17."
+        },
+        {
+          "nome": "TIC Trens",
+          "url": "https://www.tictrens.com.br/",
+          "detalhe": "Site oficial da concessionária. Linha 7."
+        },
+        {
+          "nome": "ARTESP",
+          "url": "https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/",
+          "detalhe": "Página pública de status da agência reguladora estadual, que reproduz o que as concessionárias publicam. Linhas 6, 8, 9, 11, 12 e 13."
+        },
+        {
+          "nome": "ViaMobilidade",
+          "url": "https://www.viamobilidade.com.br/",
+          "detalhe": "Site da concessionária, usado só como reserva."
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "titulo": "Notícias lidas automaticamente",
+      "como": "Lidas pelo coletor a cada 30 minutos; aparecem nos cartões da aba Agora quando citam uma linha nas últimas 6 horas.",
+      "fontes": [
+        {
+          "nome": "Diário dos Trilhos (RSS)",
+          "url": "https://diariodostrilhos.com/feed/",
+          "detalhe": "Notícias de trens e metrô de São Paulo."
+        }
+      ]
+    },
+    {
+      "id": "agente",
+      "titulo": "Imprensa e canais consultados pelo agente diário",
+      "como": "Consultados todo dia por volta das 7h30 pelo agente (Claude) para confirmar cada falha, descobrir a causa e cobrir a Linha 10, que não tem status automático. Cada ocorrência registrada traz o link da fonte usada.",
+      "fontes": [
+        {
+          "nome": "Metrô CPTM",
+          "url": "https://www.metrocptm.com.br/",
+          "detalhe": "Site especializado em trens e metrô de SP."
+        },
+        {
+          "nome": "Diário do Transporte",
+          "url": "https://diariodotransporte.com.br/",
+          "detalhe": "Site especializado em transporte, publica as notas das operadoras na íntegra."
+        },
+        {
+          "nome": "Via Trolebus",
+          "url": "https://viatrolebus.com.br/",
+          "detalhe": "Site especializado em transporte sobre trilhos."
+        },
+        {
+          "nome": "Diário dos Trilhos",
+          "url": "https://diariodostrilhos.com/",
+          "detalhe": "Site especializado em trens e metrô de SP."
+        },
+        {
+          "nome": "g1 São Paulo",
+          "url": "https://g1.globo.com/sp/sao-paulo/",
+          "detalhe": "Imprensa geral."
+        },
+        {
+          "nome": "Estadão",
+          "url": "https://www.estadao.com.br/sao-paulo/",
+          "detalhe": "Imprensa geral."
+        },
+        {
+          "nome": "Folha de S.Paulo",
+          "url": "https://www1.folha.uol.com.br/cotidiano/",
+          "detalhe": "Imprensa geral."
+        },
+        {
+          "nome": "Metrô de São Paulo",
+          "url": "https://www.metro.sp.gov.br/",
+          "detalhe": "Comunicados oficiais."
+        },
+        {
+          "nome": "CPTM",
+          "url": "https://www.cptm.sp.gov.br/",
+          "detalhe": "Comunicados oficiais (Linha 10)."
+        },
+        {
+          "nome": "TIC Trens",
+          "url": "https://www.tictrens.com.br/",
+          "detalhe": "Comunicados oficiais (Linha 7)."
+        },
+        {
+          "nome": "Trivia Trens",
+          "url": "https://www.triviatrens.com.br/",
+          "detalhe": "Comunicados oficiais (linhas 11, 12 e 13)."
+        },
+        {
+          "nome": "Motiva Trilhos",
+          "url": "https://trilhos.motiva.com.br/",
+          "detalhe": "Comunicados oficiais (linhas 4, 5, 8, 9 e 17)."
+        }
+      ]
+    },
+    {
+      "id": "levantamentos",
+      "titulo": "Levantamentos usados nas comparações",
+      "como": "Números de referência publicados pela imprensa, usados na aba Comparações.",
+      "fontes": [
+        {
+          "nome": "TV Globo: 197 falhas nos trens em 2026, por linha (SpaceMoney)",
+          "url": "https://www.spacemoney.com.br/noticias/falhas-linhas-8-9-11-mp-30-passagens",
+          "detalhe": "Contagem por linha até o fim de novembro de 2026."
+        },
+        {
+          "nome": "O mesmo levantamento (SP Diário)",
+          "url": "https://spdiario.com.br/noticias/noticias-de-sp/falhas-em-trens-provocam-atrasos-e-lotacao-nas-linhas-8-9-e-11-na-grande-sp.html",
+          "detalhe": "Segunda publicação, para conferência."
+        },
+        {
+          "nome": "TV Globo: falhas no 1º semestre de 2026 x 2025",
+          "url": "https://www.metrocptm.com.br/transicao-de-concessoes-concentra-aumento-das-falhas-na-rede-sobre-trilhos-de-sp/",
+          "detalhe": "Linha 7: 3 falhas sob a CPTM (1º sem. 2025) e 21 sob a TIC Trens (1º sem. 2026)."
+        },
+        {
+          "nome": "TV Globo: linhas 8 e 9 antes e depois da concessão",
+          "url": "https://mobilidadesampa.com.br/2023/01/viamobilidade-completa-um-ano-a-frente-das-linhas-8-e-9/",
+          "detalhe": "19 falhas no último ano da CPTM (jan/2021–jan/2022) e 132 no primeiro ano da ViaMobilidade (jan/2022–jan/2023)."
+        },
+        {
+          "nome": "Contagem própria",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/ocorrencias.json",
+          "detalhe": "Ocorrências registradas por este projeto, cada uma com o link da notícia ou nota oficial."
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "titulo": "Dados abertos deste projeto",
+      "como": "Tudo o que a página mostra está no repositório, com histórico de alterações.",
+      "fontes": [
+        {
+          "nome": "Ocorrências",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/ocorrencias.json",
+          "detalhe": "Uma linha por falha, com data, linhas, tipo, gravidade, descrição e fonte."
+        },
+        {
+          "nome": "Registro automático de status",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/status/eventos.jsonl",
+          "detalhe": "Cada mudança de status lida pelo coletor, com horário e fonte."
+        },
+        {
+          "nome": "Boletins",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/tree/main/data/boletins",
+          "detalhe": "Um arquivo por dia."
+        },
+        {
+          "nome": "Referências",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/referencias.json",
+          "detalhe": "Operadora de cada linha por período e números usados nos gráficos."
+        },
+        {
+          "nome": "Histórico de alterações",
+          "url": "https://github.com/douugr/de-olho-nos-trilhos/commits/main",
+          "detalhe": "Quem mudou o quê e quando: coletor, agente diário ou edição manual."
+        }
+      ]
+    }
+  ]
+}

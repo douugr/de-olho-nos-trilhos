@@ -46,6 +46,19 @@
     return { operadora: linha.operadora, tipo: linha.tipo };
   }
 
+  // ---------- Fontes ----------
+  let URL_FONTE = {};
+  const linkFonte = (nome) => URL_FONTE[nome] ? `<a href="${esc(URL_FONTE[nome])}">${esc(nome)}</a>` : esc(nome);
+
+  function renderFontes(f) {
+    if (!f) return;
+    f.grupos.find((g) => g.id === "status")?.fontes.forEach((x) => { URL_FONTE[x.nome] = x.url; });
+    $("#lista-fontes").innerHTML = f.grupos.map((g) => `
+      <section class="grupo-fontes"><h3>${esc(g.titulo)}</h3><p class="nota">${esc(g.como)}</p>
+        <ul class="fontes-lista">${g.fontes.map((x) => `<li><a href="${esc(x.url)}">${esc(x.nome)}</a><span>${esc(x.detalhe)}</span></li>`).join("")}</ul>
+      </section>`).join("") + `<p class="nota">Lista atualizada em ${dataBR(f.atualizado_em)}.</p>`;
+  }
+
   // ---------- Abas ----------
   // As abas vêm do próprio HTML, para o script nunca ficar fora de sincronia com a página.
   const ABAS = [...document.querySelectorAll("section.aba")].map((el) => el.id.replace(/^aba-/, ""));
@@ -74,6 +87,9 @@
     lista("#boletim-ontem", b.ontem, "Nenhuma falha registrada.");
     lista("#boletim-manha", b.manha, "Nenhuma falha até agora.");
     $("#boletim").hidden = false;
+    const fontes = [...(b.ontem || []), ...(b.manha || [])].filter((o) => o.fonte);
+    $("#boletim-fontes").innerHTML = fontes.length
+      ? `Fontes deste boletim: ${fontes.map((o) => `<a href="${esc(o.fonte.url)}">Linha ${esc(o.linhas.join("/"))} · ${esc(o.fonte.titulo)}</a>`).join(" · ")}` : "";
     const n = (b.ontem?.length || 0) + (b.manha?.length || 0);
     $("#resumo-agora").insertAdjacentHTML("beforeend",
       `<a class="resumo-item link-boletim" href="#boletim"><strong>Boletim do dia</strong> ${n} ${n === 1 ? "falha" : "falhas"} entre ontem e hoje cedo →</a>`);
@@ -102,7 +118,7 @@
           <div class="op">${esc(l.operadora)} · ${l.tipo === "estatal" ? "estatal" : "privada"}</div>
           <span class="badge ${esc(st.nivel)}">${esc(rotulo)}</span>
           ${st.descricao && st.nivel !== "normal" ? `<div class="noticia">${esc(st.descricao)}</div>` : ""}
-          ${st.fonte ? `<div class="op">fonte: ${esc(st.fonte)}${st.desatualizado ? " (fora do ar; última leitura)" : ""}</div>` : ""}
+          ${st.fonte ? `<div class="op">fonte: ${linkFonte(st.fonte)}${st.desatualizado ? " (fora do ar; última leitura)" : ""}</div>` : ""}
           ${noticia ? `<div class="noticia">Notícia recente: <a href="${esc(noticia.link)}">${esc(noticia.titulo)}</a></div>` : ""}
         </div>`;
       }).join("");
@@ -217,7 +233,8 @@
       </g>`;
     }).join("");
     el.innerHTML = `<p class="legenda"><span class="ponto cinza"></span>Último período da CPTM <span class="ponto azul"></span>Primeiro período da concessionária · falhas por mês</p>
-      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Média mensal de falhas antes e depois da concessão">${g}</svg>`;
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Média mensal de falhas antes e depois da concessão">${g}</svg>
+      <p class="nota">Fontes: ${rows.map((r) => `${esc(r.rotulo)}: <a href="${esc(r.fonte.url)}">${esc(r.fonte.titulo)}</a> (${esc(r.periodo_antes)} × ${esc(r.periodo_depois)})`).join("; ")}.</p>`;
   }
 
   function grafico2026(dados, linhasPorId) {
@@ -254,7 +271,8 @@
     const listras = faixas.map((f) => `<rect x="0" y="${f.y0}" width="5" height="${Math.max(4, f.y1 - f.y0 - 6)}" fill="${esc(f.cor)}"/>`).join("");
     el.innerHTML = `<p class="legenda"><span class="ponto azul"></span>Concessionária <span class="ponto cinza"></span>CPTM (estatal) · barras claras e tracejadas: poucos dias de operação</p>
       <svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="Média mensal de falhas em 2026 por linha e operadora">${listras}${partes}</svg>
-      <p class="nota">${esc(dados.nota_metodo)} Fonte: <a href="${esc(dados.fonte.url)}">${esc(dados.fonte.titulo)}</a>.</p>`;
+      <p class="nota">${esc(dados.nota_metodo)}</p>
+      <p class="nota">Fontes: levantamento da TV Globo publicado por <a href="https://www.spacemoney.com.br/noticias/falhas-linhas-8-9-11-mp-30-passagens">SpaceMoney</a> e <a href="https://spdiario.com.br/noticias/noticias-de-sp/falhas-em-trens-provocam-atrasos-e-lotacao-nas-linhas-8-9-e-11-na-grande-sp.html">SP Diário</a>; períodos da Trivia Trens: <a href="#ocorrencias">ocorrências registradas</a>, cada uma com o link da notícia (<a href="https://github.com/douugr/de-olho-nos-trilhos/blob/main/data/ocorrencias.json">dados</a>).</p>`;
   }
 
   // ---------- Monitoramento ----------
@@ -300,14 +318,15 @@
   // ---------- Início ----------
   async function iniciar() {
     abrirAba();
-    const [linhas, ocorrencias, refs, atual, noticias, eventos, boletim, meta] = await Promise.all([
+    const [linhas, ocorrencias, refs, atual, noticias, eventos, boletim, meta, fontes] = await Promise.all([
       obter("data/linhas.json"), obter("data/ocorrencias.json"), obter("data/referencias.json"),
       obter("data/status/atual.json"), obter("data/feed/noticias.json"), obter("data/status/eventos.jsonl", true),
-      obter("data/boletins/ultimo.json"), obter("data/meta.json"),
+      obter("data/boletins/ultimo.json"), obter("data/meta.json"), obter("data/fontes.json"),
     ]);
     if (!linhas) { $("#verificado").textContent = "Não foi possível carregar os dados."; return; }
     const linhasPorId = Object.fromEntries(linhas.map((l) => [l.id, l]));
     const lista = prepararOcorrencias(ocorrencias || [], linhasPorId, refs);
+    renderFontes(fontes);
     renderAgora(linhas, atual, noticias);
     renderBoletim(boletim);
     renderOcorrencias(lista, linhasPorId);
