@@ -47,7 +47,8 @@
   }
 
   // ---------- Abas ----------
-  const ABAS = ["agora", "boletim", "ocorrencias", "comparacoes", "sobre"];
+  // As abas vêm do próprio HTML, para o script nunca ficar fora de sincronia com a página.
+  const ABAS = [...document.querySelectorAll("section.aba")].map((el) => el.id.replace(/^aba-/, ""));
   function abrirAba() {
     const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "agora";
     ABAS.forEach((a) => { $(`#aba-${a}`).hidden = a !== atual; });
