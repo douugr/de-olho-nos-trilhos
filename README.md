@@ -2,7 +2,7 @@
 
 Situação dos trens e do metrô de São Paulo e o histórico de falhas de cada operadora, estatal ou privada.
 
-**Página:** https://douugr.github.io/de-olho-nos-trilhos/
+**Página:** https://douugr.dev.br/de-olho-nos-trilhos/
 
 ## Como funciona
 
