@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>De Olho nos Trilhos · trens e metrô de SP</title>
   <meta name="description" content="Situação diária dos trens e do metrô de São Paulo e histórico de falhas por operadora, estatais e privadas.">
-  <link rel="stylesheet" href="assets/style.css?v=20261207f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=20261207h">
 </head>
 <body>
   <header class="topo">
     <div class="wrap">
       <h1>De Olho nos Trilhos</h1>
-      <p class="sub">Trens e metrô de São Paulo: situação das linhas e falhas por operadora, estatal ou privada.</p>
+      <p class="sub">Situação dos trens e do metrô de São Paulo e o histórico de falhas de cada operadora, estatal ou privada.</p>
     </div>
   </header>
   <nav class="abas" role="tablist" aria-label="Seções">
@@ -27,11 +30,12 @@
   <main class="wrap">
     <!-- AGORA -->
     <section id="aba-agora" class="aba" role="tabpanel" aria-label="Agora">
-      <div class="resumo-agora" id="resumo-agora"></div>
+      <div id="manchete" class="manchete" aria-live="polite"></div>
+      <p class="nota" id="verificado">Carregando…</p>
+      <div id="link-boletim" class="link-boletim"></div>
 
       <div id="agora"></div>
-      <p class="nota" id="verificado">Carregando…</p>
-      <p class="nota">Cada cartão mostra a fonte da leitura. Lista completa de fontes na aba <a href="#sobre">Sobre</a>.</p>
+      <p class="nota">Cada linha mostra a fonte da leitura. Lista completa de fontes na aba <a href="#sobre">Sobre</a>.</p>
     </section>
 
     <!-- BOLETIM -->
@@ -117,6 +121,6 @@
     </section>
   </main>
 
-  <script src="assets/app.js?v=20261207f"></script>
+  <script src="assets/app.js?v=20261207h"></script>
 </body>
 </html>

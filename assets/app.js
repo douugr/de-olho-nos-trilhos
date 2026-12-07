@@ -21,6 +21,20 @@
   const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Cor do texto sobre a cor da linha (amarelo e cinza claro pedem texto escuro).
+  const textoSobre = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(String(hex).slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6 ? "#1B2129" : "#FFFFFF";
+  };
+  const bala = (l, extra = "") => l ? `<span class="bala ${extra}" style="--cor:${esc(l.cor)};--txt:${textoSobre(l.cor)}" title="Linha ${esc(l.id)}-${esc(l.nome)}">${esc(l.id)}</span>` : "";
+  const ICONE = {
+    normal: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="var(--fundo-icone)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    alterada: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l9 16H1z"/><path d="M10 7v4.6M10 14.2v.3" stroke="var(--fundo-icone)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    paralisada: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 1h7.4L19 6.3v7.4L13.7 19H6.3L1 13.7V6.3z"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="var(--fundo-icone)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    informativo: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M10 9v5M10 6v.3" stroke="var(--fundo-icone)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    sem_fonte: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+  };
+  ICONE.encerrada = ICONE.informativo; ICONE.desconhecido = ICONE.sem_fonte;
   const num = (v, casas = 1) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
   const dataBR = (iso) => { const [a, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}/${a}`; };
   const horaBR = (iso) => new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -48,6 +62,7 @@
 
   // ---------- Fontes ----------
   let URL_FONTE = {};
+  let LINHAS = {};
   const linkFonte = (nome) => URL_FONTE[nome] ? `<a href="${esc(URL_FONTE[nome])}">${esc(nome)}</a>` : esc(nome);
 
   function renderFontes(f) {
@@ -77,52 +92,67 @@
   // ---------- Boletim ----------
   function renderBoletim(b) {
     if (!b) { $("#boletim").hidden = true; $("#boletim-vazio").hidden = false; return; }
-    const item = (o) => `<li><span class="pill-linha">${esc(o.linhas.join(", "))}</span> <span>${esc(o.descricao)}
-      <span class="op">${esc(o.operadora || "")}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">fonte</a>` : ""}</span></span></li>`;
+    const item = (o) => `<li><span class="balas">${o.linhas.map((id) => bala(LINHAS[id])).join("")}</span><div>${esc(o.descricao)}
+      <span class="op">${esc(o.operadora || "")}${o.fonte ? `, <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</span></div></li>`;
     const lista = (el, itens, vazio) => { $(el).innerHTML = itens?.length ? itens.map(item).join("") : `<li class="nota">${vazio}</li>`; };
     $("#boletim-resumo").textContent = b.resumo;
     $("#boletim-gerado").textContent = `gerado em ${horaBR(b.gerado_em)}`;
-    $("#boletim-ontem-titulo").textContent = `Ontem, ${dataBR(b.ontem_data).slice(0, 5)} (${b.ontem?.length || 0})`;
-    $("#boletim-manha-titulo").textContent = `Hoje até ${b.hora_corte || "7h30"} (${b.manha?.length || 0})`;
+    const cabeca = (n, txt) => `<span class="contador">${n}</span><span>${n === 1 ? "falha" : "falhas"} ${txt}</span>`;
+    $("#boletim-ontem-titulo").innerHTML = cabeca(b.ontem?.length || 0, `ontem, ${dataBR(b.ontem_data).slice(0, 5)}`);
+    $("#boletim-manha-titulo").innerHTML = cabeca(b.manha?.length || 0, `hoje até ${b.hora_corte || "7h30"}`);
     lista("#boletim-ontem", b.ontem, "Nenhuma falha registrada.");
     lista("#boletim-manha", b.manha, "Nenhuma falha até agora.");
     $("#boletim").hidden = false;
     const fontes = [...(b.ontem || []), ...(b.manha || [])].filter((o) => o.fonte);
     $("#boletim-fontes").innerHTML = fontes.length
-      ? `Fontes deste boletim: ${fontes.map((o) => `<a href="${esc(o.fonte.url)}">Linha ${esc(o.linhas.join("/"))} · ${esc(o.fonte.titulo)}</a>`).join(" · ")}` : "";
+      ? `Fontes deste boletim: ${fontes.map((o) => `<a href="${esc(o.fonte.url)}">linha ${esc(o.linhas.join("/"))}, ${esc(o.fonte.titulo)}</a>`).join("; ")}.` : "";
     const n = (b.ontem?.length || 0) + (b.manha?.length || 0);
-    $("#resumo-agora").insertAdjacentHTML("beforeend",
-      `<a class="resumo-item link-boletim" href="#boletim"><strong>Boletim do dia</strong> ${n} ${n === 1 ? "falha" : "falhas"} entre ontem e hoje cedo →</a>`);
+    $("#link-boletim").innerHTML = `<a href="#boletim"><strong>Boletim do dia</strong><span>${n} ${n === 1 ? "falha" : "falhas"} entre ontem e hoje cedo. Ver detalhes</span></a>`;
   }
 
   // ---------- Agora ----------
+  function linhaStatusHTML(l, st, noticia, detalhada) {
+    const rotulo = st.status && st.nivel !== "sem_fonte" ? st.status : NIVEL_TEXTO[st.nivel] || st.nivel;
+    const extra = [];
+    if (detalhada && st.descricao) extra.push(`<p class="detalhe">${esc(st.descricao)}</p>`);
+    if (noticia) extra.push(`<p class="detalhe">Notícia: <a href="${esc(noticia.link)}">${esc(noticia.titulo)}</a></p>`);
+    const fonte = st.fonte ? `Fonte: ${linkFonte(st.fonte)}${st.desatualizado ? ", fora do ar (última leitura)" : ""}` : "";
+    return `<li class="linha-status ${esc(st.nivel)}">
+      ${bala(l, "grande")}
+      <div class="ls-nome"><strong>${esc(l.nome)}</strong><span>${esc(l.operadora)}, ${l.tipo}</span></div>
+      <div class="ls-status"><span class="estado ${esc(st.nivel)}">${ICONE[st.nivel] || ""}${esc(rotulo)}</span>${fonte ? `<span class="ls-fonte">${fonte}</span>` : ""}</div>
+      ${extra.length ? `<div class="ls-extra">${extra.join("")}</div>` : ""}
+    </li>`;
+  }
+
   function renderAgora(linhas, atual, noticias) {
     const agoraMs = Date.now();
     const recentes = (noticias || []).filter((n) => n.possivel_falha && n.publicado && agoraMs - new Date(n.publicado) < 6 * 3600e3);
-    $("#verificado").textContent = atual?.verificado_em ? `Última leitura automática: ${horaBR(atual.verificado_em)}. Atualiza a cada 30 minutos.` : "Aguardando a primeira leitura automática.";
-    const niveis = linhas.map((l) => atual?.linhas?.[l.id]?.nivel || "sem_fonte");
-    const conta = (...n) => niveis.filter((x) => n.includes(x)).length;
-    const problemas = conta("alterada", "paralisada");
-    $("#resumo-agora").innerHTML = `
-      <div class="resumo-item ${problemas ? "alerta" : "ok"}"><strong>${problemas ? `${problemas} ${problemas > 1 ? "linhas" : "linha"} com problema` : "Todas as linhas com leitura estão normais"}</strong></div>
-      <div class="resumo-item"><strong>${conta("normal")}</strong> normais</div>
-      <div class="resumo-item"><strong>${conta("informativo", "encerrada")}</strong> em operação especial</div>
-      <div class="resumo-item"><strong>${conta("sem_fonte", "desconhecido")}</strong> sem leitura</div>`;
-    $("#agora").innerHTML = REDES.map((rede) => {
-      const cards = linhas.filter(rede.filtro).map((l) => {
-        const st = atual?.linhas?.[l.id] || { nivel: "sem_fonte" };
-        const noticia = recentes.find((n) => n.linhas.includes(l.id));
-        const rotulo = st.status && st.nivel !== "sem_fonte" ? st.status : NIVEL_TEXTO[st.nivel] || st.nivel;
-        return `<div class="card" style="--cor:${esc(l.cor)}">
-          <div class="nome">${esc(l.id)} · ${esc(l.nome)}</div>
-          <div class="op">${esc(l.operadora)} · ${l.tipo === "estatal" ? "estatal" : "privada"}</div>
-          <span class="badge ${esc(st.nivel)}">${esc(rotulo)}</span>
-          ${st.descricao && st.nivel !== "normal" ? `<div class="noticia">${esc(st.descricao)}</div>` : ""}
-          ${st.fonte ? `<div class="op">fonte: ${linkFonte(st.fonte)}${st.desatualizado ? " (fora do ar; última leitura)" : ""}</div>` : ""}
-          ${noticia ? `<div class="noticia">Notícia recente: <a href="${esc(noticia.link)}">${esc(noticia.titulo)}</a></div>` : ""}
-        </div>`;
-      }).join("");
-      return `<div class="grupo"><p class="grupo-titulo">${rede.titulo}</p><div class="cards">${cards}</div></div>`;
+    const st = (l) => atual?.linhas?.[l.id] || { nivel: "sem_fonte" };
+    const noticiaDe = (l) => recentes.find((n) => n.linhas.includes(l.id));
+    const comProblema = linhas.filter((l) => ["alterada", "paralisada"].includes(st(l).nivel));
+    const semLeitura = linhas.filter((l) => ["sem_fonte", "desconhecido"].includes(st(l).nivel));
+    const especiais = linhas.filter((l) => ["informativo", "encerrada"].includes(st(l).nivel));
+
+    $("#verificado").textContent = atual?.verificado_em ? `Atualizado às ${horaBR(atual.verificado_em).slice(-5)} de ${horaBR(atual.verificado_em).slice(0, 5)}. Nova leitura a cada 30 minutos.` : "Aguardando a primeira leitura automática.";
+    const lista = (ls) => ls.map((l) => `${bala(l)} ${esc(l.nome)}`).join(", ");
+    $("#manchete").className = `manchete ${comProblema.length ? "com-problema" : "tudo-normal"}`;
+    $("#manchete").innerHTML = comProblema.length
+      ? `<p class="manchete-titulo">${comProblema.length === 1 ? "1 linha com problema" : `${comProblema.length} linhas com problema`}</p>
+         <p class="manchete-linhas">${lista(comProblema)}</p>`
+      : `<p class="manchete-titulo">Circulação normal</p>
+         <p class="manchete-linhas">${linhas.length - semLeitura.length - especiais.length} linhas operando sem problemas.</p>`;
+    const notas = [];
+    if (especiais.length) notas.push(`Operação especial: ${lista(especiais)}.`);
+    if (semLeitura.length) notas.push(`Sem leitura automática: ${lista(semLeitura)}.`);
+    $("#manchete").insertAdjacentHTML("beforeend", notas.length ? `<p class="manchete-nota">${notas.join(" ")}</p>` : "");
+
+    const problemaHTML = comProblema.length
+      ? `<section class="grupo problema"><h2>Com problema agora</h2><ul class="linhas">${comProblema.map((l) => linhaStatusHTML(l, st(l), noticiaDe(l), true)).join("")}</ul></section>` : "";
+    $("#agora").innerHTML = problemaHTML + REDES.map((rede) => {
+      const ls = linhas.filter(rede.filtro).filter((l) => !comProblema.includes(l));
+      if (!ls.length) return "";
+      return `<section class="grupo"><h2>${rede.titulo}</h2><ul class="linhas">${ls.map((l) => linhaStatusHTML(l, st(l), noticiaDe(l), false)).join("")}</ul></section>`;
     }).join("");
   }
 
@@ -149,13 +179,13 @@
     });
 
     const itemHTML = (o, comData = true) => {
-      const pills = o.linhas.map((id) => `<span class="pill" style="--cor:${esc(linhasPorId[id]?.cor)}">${esc(id)}</span>`).join("");
+      const pills = o.linhas.map((id) => bala(linhasPorId[id])).join("");
       const ops = [...new Set(o.ops.map((x) => x.operadora))].join(", ");
       const quando = comData ? `${dataBR(o.data)}${o.inicio ? `<span class="hora">${esc(o.inicio)}</span>` : ""}` : esc(o.inicio || "—");
-      return `<li><div class="quando">${quando}</div><div>
-        <div class="tags">${pills}<span class="pill tipo">${esc(TIPO_TEXTO[o.tipo] || o.tipo)}</span>${o.gravidade === "alta" ? '<span class="pill alta">grave</span>' : ""}</div>
-        <div>${esc(o.descricao)}</div>
-        <div class="fonte">${esc(ops)}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</div></div></li>`;
+      return `<li class="oc ${o.gravidade === "alta" ? "grave" : ""}"><div class="quando">${quando}</div><div class="oc-corpo">
+        <div class="tags"><span class="balas">${pills}</span><span class="tipo">${esc(TIPO_TEXTO[o.tipo] || o.tipo)}</span>${o.gravidade === "alta" ? '<span class="selo-grave">Grave</span>' : ""}</div>
+        <p class="oc-texto">${esc(o.descricao)}</p>
+        <p class="fonte">${esc(ops)}${o.fonte ? `. Fonte: <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</p></div></li>`;
     };
     const carregarMais = () => {
       if (mostradas >= anteriores.length) return;
@@ -325,6 +355,7 @@
     ]);
     if (!linhas) { $("#verificado").textContent = "Não foi possível carregar os dados."; return; }
     const linhasPorId = Object.fromEntries(linhas.map((l) => [l.id, l]));
+    LINHAS = linhasPorId;
     const lista = prepararOcorrencias(ocorrencias || [], linhasPorId, refs);
     renderFontes(fontes);
     renderAgora(linhas, atual, noticias);
