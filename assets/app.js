@@ -18,6 +18,7 @@
     { titulo: "Metrô privado", filtro: (l) => l.rede === "metro" && l.tipo === "privada" },
   ];
 
+  const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (v, casas = 1) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
@@ -45,16 +46,32 @@
     return { operadora: linha.operadora, tipo: linha.tipo };
   }
 
+  // ---------- Abas ----------
+  const ABAS = ["agora", "ocorrencias", "comparacoes", "sobre"];
+  function abrirAba() {
+    const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "agora";
+    ABAS.forEach((a) => { $(`#aba-${a}`).hidden = a !== atual; });
+    document.querySelectorAll(".abas a").forEach((el) => {
+      const sel = el.dataset.aba === atual;
+      el.classList.toggle("ativa", sel);
+      el.setAttribute("aria-selected", sel);
+    });
+    window.dispatchEvent(new Event("aba"));
+  }
+  window.addEventListener("hashchange", () => { abrirAba(); window.scrollTo({ top: 0 }); });
+
   // ---------- Boletim ----------
   function renderBoletim(b) {
     if (!b) return;
-    const item = (o) => `<li><strong>Linha ${esc(o.linhas.join(", "))}</strong> (${esc(o.operadora || "")}): ${esc(o.descricao)}${o.fonte ? ` <a href="${esc(o.fonte.url)}">fonte</a>` : ""}</li>`;
-    const secao = (titulo, lista, vazio) => `<h4>${titulo}</h4>${lista?.length ? `<ul>${lista.map(item).join("")}</ul>` : `<p class="nota">${vazio}</p>`}`;
-    $("#boletim-conteudo").innerHTML =
-      `<p>${esc(b.resumo)}</p>` +
-      secao(`Ontem (${dataBR(b.ontem_data)})`, b.ontem, "Nenhuma falha registrada.") +
-      secao(`Hoje até ${esc(b.hora_corte || "7h30")}`, b.manha, "Nenhuma falha registrada até agora.") +
-      `<p class="nota">Gerado em ${horaBR(b.gerado_em)}.</p>`;
+    const item = (o) => `<li><span class="pill-linha">${esc(o.linhas.join(", "))}</span> <span>${esc(o.descricao)}
+      <span class="op">${esc(o.operadora || "")}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">fonte</a>` : ""}</span></span></li>`;
+    const lista = (el, itens, vazio) => { $(el).innerHTML = itens?.length ? itens.map(item).join("") : `<li class="nota">${vazio}</li>`; };
+    $("#boletim-resumo").textContent = b.resumo;
+    $("#boletim-gerado").textContent = `gerado em ${horaBR(b.gerado_em)}`;
+    $("#boletim-ontem-titulo").textContent = `Ontem, ${dataBR(b.ontem_data).slice(0, 5)} (${b.ontem?.length || 0})`;
+    $("#boletim-manha-titulo").textContent = `Hoje até ${b.hora_corte || "7h30"} (${b.manha?.length || 0})`;
+    lista("#boletim-ontem", b.ontem, "Nenhuma falha registrada.");
+    lista("#boletim-manha", b.manha, "Nenhuma falha até agora.");
     $("#boletim").hidden = false;
   }
 
@@ -62,7 +79,15 @@
   function renderAgora(linhas, atual, noticias) {
     const agoraMs = Date.now();
     const recentes = (noticias || []).filter((n) => n.possivel_falha && n.publicado && agoraMs - new Date(n.publicado) < 6 * 3600e3);
-    $("#verificado").textContent = atual?.verificado_em ? `Última leitura automática: ${horaBR(atual.verificado_em)}` : "Aguardando a primeira leitura automática.";
+    $("#verificado").textContent = atual?.verificado_em ? `Última leitura automática: ${horaBR(atual.verificado_em)}. Atualiza a cada 30 minutos.` : "Aguardando a primeira leitura automática.";
+    const niveis = linhas.map((l) => atual?.linhas?.[l.id]?.nivel || "sem_fonte");
+    const conta = (...n) => niveis.filter((x) => n.includes(x)).length;
+    const problemas = conta("alterada", "paralisada");
+    $("#resumo-agora").innerHTML = `
+      <div class="resumo-item ${problemas ? "alerta" : "ok"}"><strong>${problemas ? `${problemas} ${problemas > 1 ? "linhas" : "linha"} com problema` : "Todas as linhas com leitura estão normais"}</strong></div>
+      <div class="resumo-item"><strong>${conta("normal")}</strong> normais</div>
+      <div class="resumo-item"><strong>${conta("informativo", "encerrada")}</strong> em operação especial</div>
+      <div class="resumo-item"><strong>${conta("sem_fonte", "desconhecido")}</strong> sem leitura</div>`;
     $("#agora").innerHTML = REDES.map((rede) => {
       const cards = linhas.filter(rede.filtro).map((l) => {
         const st = atual?.linhas?.[l.id] || { nivel: "sem_fonte" };
@@ -92,75 +117,106 @@
   }
 
   function renderOcorrencias(lista, linhasPorId) {
-    let tipo = "todas", linha = "", limite = 15;
-    const sel = $("#filtro-linha");
+    const LOTE = 20;
+    let tipo = "todas", soGraves = false, linha = "", filtradas = [], mostradas = 0;
+    const sel = $("#filtro-linha"), ol = $("#ocorrencias");
     Object.values(linhasPorId).forEach((l) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(l.id)}">Linha ${esc(l.id)}-${esc(l.nome)}</option>`));
-    const desenhar = () => {
-      const filtradas = lista.filter((o) => (tipo === "todas" || o.tipos.includes(tipo)) && (!linha || o.linhas.includes(linha)));
-      $("#ocorrencias").innerHTML = filtradas.slice(0, limite).map((o) => {
-        const pills = o.linhas.map((id) => `<span class="pill" style="--cor:${esc(linhasPorId[id]?.cor)}">${esc(id)}</span>`).join("");
-        const ops = [...new Set(o.ops.map((x) => x.operadora))].join(", ");
-        return `<li><div class="quando">${dataBR(o.data)}${o.inicio ? `<br>${esc(o.inicio)}` : ""}</div><div>
-          <div class="tags">${pills}<span class="pill tipo">${esc(TIPO_TEXTO[o.tipo] || o.tipo)}</span>${o.gravidade === "alta" ? '<span class="pill alta">grave</span>' : ""}</div>
-          <div>${esc(o.descricao)}</div>
-          <div class="fonte">${esc(ops)}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</div></div></li>`;
-      }).join("") || '<li><div></div><div class="nota">Nenhuma ocorrência com esse filtro.</div></li>';
-      $("#mais").hidden = filtradas.length <= limite;
+
+    const linhaHTML = (o) => {
+      const pills = o.linhas.map((id) => `<span class="pill" style="--cor:${esc(linhasPorId[id]?.cor)}">${esc(id)}</span>`).join("");
+      const ops = [...new Set(o.ops.map((x) => x.operadora))].join(", ");
+      return `<li><div class="quando">${dataBR(o.data)}${o.inicio ? `<span class="hora">${esc(o.inicio)}</span>` : ""}</div><div>
+        <div class="tags">${pills}<span class="pill tipo">${esc(TIPO_TEXTO[o.tipo] || o.tipo)}</span>${o.gravidade === "alta" ? '<span class="pill alta">grave</span>' : ""}</div>
+        <div>${esc(o.descricao)}</div>
+        <div class="fonte">${esc(ops)}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">${esc(o.fonte.titulo)}</a>` : ""}</div></div></li>`;
     };
-    document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach((x) => x.classList.toggle("ativo", x === b));
-      tipo = b.dataset.tipo; limite = 15; desenhar();
+    const carregarMais = () => {
+      if (mostradas >= filtradas.length) return;
+      const lote = filtradas.slice(mostradas, mostradas + LOTE);
+      let mes = mostradas ? filtradas[mostradas - 1].data.slice(0, 7) : "";
+      ol.insertAdjacentHTML("beforeend", lote.map((o) => {
+        const m = o.data.slice(0, 7), cab = m !== mes ? `<li class="mes">${MESES[+m.slice(5) - 1]} de ${m.slice(0, 4)}</li>` : "";
+        mes = m; return cab + linhaHTML(o);
+      }).join(""));
+      mostradas += lote.length;
+      // Se a lista ainda não encheu a tela, continua carregando.
+      requestAnimationFrame(() => {
+        if (!$("#aba-ocorrencias").hidden && $("#sentinela").getBoundingClientRect().top < innerHeight + 400) carregarMais();
+      });
+    };
+    const filtrar = () => {
+      filtradas = lista.filter((o) => (tipo === "todas" || o.tipos.includes(tipo)) && (!linha || o.linhas.includes(linha)) && (!soGraves || o.gravidade === "alta"));
+      mostradas = 0; ol.innerHTML = filtradas.length ? "" : '<li class="vazio nota">Nenhuma ocorrência com esse filtro.</li>';
+      $("#contagem").textContent = `${filtradas.length} ${filtradas.length === 1 ? "ocorrência" : "ocorrências"}`;
+      carregarMais();
+    };
+    document.querySelectorAll(".chip[data-tipo]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".chip[data-tipo]").forEach((x) => x.classList.toggle("ativo", x === b));
+      tipo = b.dataset.tipo; filtrar();
     }));
-    sel.addEventListener("change", () => { linha = sel.value; limite = 15; desenhar(); });
-    $("#mais").addEventListener("click", () => { limite += 30; desenhar(); });
-    desenhar();
+    const graves = $(".chip[data-grave]");
+    graves.addEventListener("click", () => { soGraves = !soGraves; graves.classList.toggle("ativo", soGraves); filtrar(); });
+    sel.addEventListener("change", () => { linha = sel.value; filtrar(); });
+    new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting) && !$("#aba-ocorrencias").hidden) carregarMais(); }, { rootMargin: "400px" })
+      .observe($("#sentinela"));
+    window.addEventListener("aba", () => { if (!$("#aba-ocorrencias").hidden) carregarMais(); });
+    filtrar();
   }
 
-  // ---------- Gráficos ----------
+  // ---------- Gráficos (desenhados na largura real do contêiner) ----------
+  const largura = (el) => Math.max(300, Math.min(860, el.clientWidth || 680));
+
   function graficoConcessao(ad) {
-    if (!ad) return;
+    const el = $("#grafico-concessao");
+    if (!ad || !el.offsetParent) return;
+    const W = largura(el), estreito = W < 560;
     const rows = ad.linhas.map((r) => ({ ...r, a: r.antes / r.meses_antes, d: r.depois / r.meses_depois }));
-    const vmax = Math.max(...rows.map((r) => r.d)) * 1.1;
-    const W = 760, x0 = 220, x1 = 720, sx = (v) => x0 + (v / vmax) * (x1 - x0), yr = (i) => 70 + i * 74, H = 70 + rows.length * 74 + 20;
-    const linhas = rows.map((r, i) => {
-      const y = yr(i);
-      return `<g>
-        <text x="0" y="${y - 4}" font-size="14">${esc(r.rotulo)}</text>
-        <text x="0" y="${y + 13}" class="suave">${esc(r.operadora)}</text>
-        <text x="0" y="${y + 31}" font-weight="600" style="fill:var(--acento)">×${num(r.d / r.a)} após a concessão</text>
+    const vmax = Math.max(...rows.map((r) => r.d)) * 1.08;
+    const x0 = estreito ? 16 : 210, x1 = W - 24, passo = estreito ? 104 : 78, topo = estreito ? 76 : 30;
+    const sx = (v) => x0 + (v / vmax) * (x1 - x0), H = topo + (rows.length - 1) * passo + (estreito ? 52 : 44);
+    const g = rows.map((r, i) => {
+      const y = topo + i * passo, ly = estreito ? y - 58 : y - 4;
+      const rotulo = estreito
+        ? `<text x="0" y="${ly}" font-size="14">${esc(r.rotulo)} <tspan class="suave" font-size="12">· ${esc(r.operadora)}</tspan></text>
+           <text x="0" y="${ly + 18}" font-weight="600" style="fill:var(--acento)">×${num(r.d / r.a)} após a concessão</text>`
+        : `<text x="0" y="${ly}" font-size="14">${esc(r.rotulo)}</text>
+           <text x="0" y="${ly + 17}" class="suave">${esc(r.operadora)}</text>
+           <text x="0" y="${ly + 35}" font-weight="600" style="fill:var(--acento)">×${num(r.d / r.a)} após a concessão</text>`;
+      return `<g>${rotulo}
         <line x1="${sx(r.a)}" x2="${sx(r.d) - (r.estimativa ? 8 : 0)}" y1="${y}" y2="${y}" stroke="var(--cinza)" stroke-width="3" ${r.estimativa ? 'stroke-dasharray="5 4"' : ""}/>
         <circle cx="${sx(r.a)}" cy="${y}" r="7" fill="var(--cinza)"><title>${esc(r.periodo_antes)}: ${r.antes} falhas em ${num(r.meses_antes)} meses</title></circle>
         <text x="${sx(r.a)}" y="${y + 24}" text-anchor="middle" class="suave">${num(r.a)}</text>
         <circle cx="${sx(r.d)}" cy="${y}" r="8" fill="${r.estimativa ? "none" : "var(--acento)"}" stroke="var(--acento)" stroke-width="2.5"><title>${esc(r.periodo_depois)}: ${r.depois} falhas em ${num(r.meses_depois)} meses</title></circle>
-        <text x="${sx(r.d)}" y="${y - 14}" text-anchor="middle" font-weight="600">${num(r.d)}</text>
-        ${r.estimativa ? `<text x="${sx(r.d) + 4}" y="${y + 26}" text-anchor="end" class="suave">estimativa: poucos dias de operação</text>` : ""}
+        <text x="${sx(r.d)}" y="${y - 14}" text-anchor="end" font-weight="600">${num(r.d)}</text>
+        ${r.estimativa ? `<text x="${x1}" y="${y + (estreito ? 40 : 26)}" text-anchor="end" class="suave">estimativa: poucos dias de operação</text>` : ""}
       </g>`;
     }).join("");
-    $("#grafico-concessao").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Média mensal de falhas antes e depois da concessão">
-      <circle cx="6" cy="16" r="6" fill="var(--cinza)"/><text x="18" y="20" class="suave">Último período da CPTM</text>
-      <circle cx="200" cy="16" r="6" fill="var(--acento)"/><text x="212" y="20" class="suave">Primeiro período da concessionária (falhas por mês)</text>
-      ${linhas}</svg>`;
+    el.innerHTML = `<p class="legenda"><span class="ponto cinza"></span>Último período da CPTM <span class="ponto azul"></span>Primeiro período da concessionária · falhas por mês</p>
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Média mensal de falhas antes e depois da concessão">${g}</svg>`;
   }
 
-  function grafico2026(g, linhasPorId) {
-    if (!g) return;
-    const rows = g.por_linha;
-    const vmax = Math.max(...rows.map((r) => r.falhas));
-    const W = 760, x0 = 250, x1 = 700, bh = 22, gap = 12, H = 30 + rows.length * (bh + gap);
+  function grafico2026(dados, linhasPorId) {
+    const el = $("#grafico-2026");
+    if (!dados || !el.offsetParent) return;
+    const W = largura(el), estreito = W < 560;
+    const rows = dados.por_linha, vmax = Math.max(...rows.map((r) => r.falhas));
+    const x0 = estreito ? 0 : 230, x1 = W - 34, bh = 20, passo = estreito ? 58 : 36;
+    const H = rows.length * passo + 4;
     const barras = rows.map((r, i) => {
-      const l = linhasPorId[r.linha], y = 30 + i * (bh + gap), w = ((x1 - x0) * r.falhas) / vmax;
+      const l = linhasPorId[r.linha], yb = i * passo + (estreito ? 30 : 4), w = ((x1 - x0) * r.falhas) / vmax;
       const privada = /ViaMobilidade|TIC/.test(r.operadora_no_ano);
+      const ly = estreito ? i * passo + 14 : yb + 9;
       return `<g>
-        <rect x="0" y="${y + 4}" width="6" height="${bh - 8}" fill="${esc(l?.cor)}"/>
-        <text x="12" y="${y + 11}">Linha ${esc(r.linha)}-${esc(l?.nome)}</text>
-        <text x="12" y="${y + 25}" class="suave" font-size="11">${esc(r.operadora_no_ano)}</text>
-        <rect x="${x0}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${privada ? "var(--acento)" : "var(--cinza)"}"><title>${r.falhas} falhas</title></rect>
-        <text x="${x0 + w + 6}" y="${y + 15}" font-weight="600">${r.falhas}</text>
+        <rect x="0" y="${ly - 10}" width="5" height="${estreito ? 14 : 28}" fill="${esc(l?.cor)}"/>
+        <text x="11" y="${ly}">Linha ${esc(r.linha)}-${esc(l?.nome)}${estreito ? ` <tspan class="suave" font-size="11">· ${esc(r.operadora_no_ano)}</tspan>` : ""}</text>
+        ${estreito ? "" : `<text x="11" y="${ly + 15}" class="suave" font-size="11">${esc(r.operadora_no_ano)}</text>`}
+        <rect x="${x0 + (estreito ? 11 : 0)}" y="${yb}" width="${w}" height="${bh}" rx="3" fill="${privada ? "var(--acento)" : "var(--cinza)"}"><title>${r.falhas} falhas</title></rect>
+        <text x="${x0 + (estreito ? 11 : 0) + w + 6}" y="${yb + 15}" font-weight="600">${r.falhas}</text>
       </g>`;
     }).join("");
-    $("#grafico-2026").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Falhas em 2026 por linha">
-      <text x="0" y="14" class="suave">Azul: operada por concessionária o ano todo · cinza: CPTM o ano todo ou na maior parte dele</text>${barras}</svg>
-      <p class="nota">${esc(g.descricao)} Fonte: <a href="${esc(g.fonte.url)}">${esc(g.fonte.titulo)}</a>.</p>`;
+    el.innerHTML = `<p class="legenda"><span class="ponto azul"></span>Concessionária o ano todo <span class="ponto cinza"></span>CPTM o ano todo ou na maior parte dele</p>
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Falhas em 2026 por linha">${barras}</svg>
+      <p class="nota">${esc(dados.descricao)} Fonte: <a href="${esc(dados.fonte.url)}">${esc(dados.fonte.titulo)}</a>.</p>`;
   }
 
   // ---------- Monitoramento ----------
@@ -192,7 +248,7 @@
     const corpo = linhas.map((l) => {
       porTipo[l.tipo].linhas++; porTipo[l.tipo].falhas += contagem[l.id] || 0;
       const h = horas[l.id];
-      return `<tr><td>${esc(l.id)}-${esc(l.nome)}</td><td>${esc(l.operadora)}</td><td>${l.tipo}</td>
+      return `<tr><td>${esc(l.id)}-${esc(l.nome)}<span class="so-celular">${esc(l.operadora)} · ${l.tipo}</span></td><td class="so-largo">${esc(l.operadora)}</td><td class="so-largo">${l.tipo}</td>
         <td class="num">${contagem[l.id] || 0}</td><td class="num">${h === undefined ? "—" : num(h)}</td></tr>`;
     }).join("");
     const media = (t) => porTipo[t].linhas ? num((porTipo[t].falhas / porTipo[t].linhas) * (30 / dias)) : "—";
@@ -200,11 +256,12 @@
       ? `Média de ocorrências por linha a cada 30 dias: <strong>estatais ${media("estatal")}</strong> · <strong>privadas ${media("privada")}</strong>.`
       : "A média por linha aparece depois de 7 dias de registro.";
     $("#monitoramento").innerHTML = `<p class="nota">Desde ${dataBR(inicio)} (${Math.max(1, Math.floor(dias))} ${dias < 2 ? "dia" : "dias"}). ${resumo} Horas fora do normal só existem para linhas com leitura automática.</p>
-      <div style="overflow-x:auto"><table class="tabela"><thead><tr><th>Linha</th><th>Operadora</th><th>Tipo</th><th>Ocorrências</th><th>Horas fora do normal</th></tr></thead><tbody>${corpo}</tbody></table></div>`;
+      <div style="overflow-x:auto"><table class="tabela"><thead><tr><th>Linha</th><th class="so-largo">Operadora</th><th class="so-largo">Tipo</th><th class="num">Ocorrências</th><th class="num">Horas fora do normal</th></tr></thead><tbody>${corpo}</tbody></table></div>`;
   }
 
   // ---------- Início ----------
   async function iniciar() {
+    abrirAba();
     const [linhas, ocorrencias, refs, atual, noticias, eventos, boletim, meta] = await Promise.all([
       obter("data/linhas.json"), obter("data/ocorrencias.json"), obter("data/referencias.json"),
       obter("data/status/atual.json"), obter("data/feed/noticias.json"), obter("data/status/eventos.jsonl", true),
@@ -216,8 +273,15 @@
     renderBoletim(boletim);
     renderAgora(linhas, atual, noticias);
     renderOcorrencias(lista, linhasPorId);
-    graficoConcessao(refs?.antes_depois);
-    grafico2026(refs?.globo_2026, linhasPorId);
+    const desenharGraficos = () => { graficoConcessao(refs?.antes_depois); grafico2026(refs?.globo_2026, linhasPorId); };
+    let ultimaLargura = 0;
+    const talvezRedesenhar = () => {
+      const w = $("#grafico-concessao").clientWidth;
+      if (w && w !== ultimaLargura) { ultimaLargura = w; desenharGraficos(); }
+    };
+    window.addEventListener("aba", talvezRedesenhar);
+    window.addEventListener("resize", talvezRedesenhar);
+    talvezRedesenhar();
     renderMonitoramento(linhas, lista, eventos, meta);
   }
   iniciar();

@@ -11,54 +11,97 @@
   <header class="topo">
     <div class="wrap">
       <h1>De Olho nos Trilhos</h1>
-      <p class="sub">Situação dos trens e do metrô de São Paulo e o histórico de falhas de cada operadora, estatal ou privada.</p>
-      <p class="verificado" id="verificado">Carregando…</p>
+      <p class="sub">Trens e metrô de São Paulo: situação das linhas e falhas por operadora, estatal ou privada.</p>
     </div>
   </header>
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <div class="wrap abas-linha">
+      <a role="tab" href="#agora" data-aba="agora">Agora</a>
+      <a role="tab" href="#ocorrencias" data-aba="ocorrencias">Ocorrências</a>
+      <a role="tab" href="#comparacoes" data-aba="comparacoes">Comparações</a>
+      <a role="tab" href="#sobre" data-aba="sobre">Sobre</a>
+    </div>
+  </nav>
 
   <main class="wrap">
-    <section id="boletim" class="bloco boletim" hidden>
-      <h2>Boletim do dia</h2>
-      <div id="boletim-conteudo"></div>
-    </section>
+    <!-- AGORA -->
+    <section id="aba-agora" class="aba" role="tabpanel" aria-label="Agora">
+      <div class="resumo-agora" id="resumo-agora"></div>
 
-    <section class="bloco">
-      <h2>Agora</h2>
-      <p class="nota">Leitura automática a cada 30 minutos. Cada cartão mostra de qual fonte veio a situação.</p>
+      <article id="boletim" class="bloco boletim" hidden>
+        <div class="boletim-cabeca">
+          <h2>Boletim do dia</h2>
+          <span class="nota" id="boletim-gerado"></span>
+        </div>
+        <p id="boletim-resumo"></p>
+        <div class="boletim-colunas">
+          <div><h3 id="boletim-ontem-titulo">Ontem</h3><ul id="boletim-ontem" class="mini"></ul></div>
+          <div><h3 id="boletim-manha-titulo">Hoje cedo</h3><ul id="boletim-manha" class="mini"></ul></div>
+        </div>
+      </article>
+
       <div id="agora"></div>
+      <p class="nota" id="verificado">Carregando…</p>
     </section>
 
-    <section class="bloco">
-      <h2>Ocorrências</h2>
-      <div class="filtros" role="group" aria-label="Filtrar ocorrências">
-        <button class="chip ativo" data-tipo="todas">Todas</button>
-        <button class="chip" data-tipo="estatal">Estatais</button>
-        <button class="chip" data-tipo="privada">Privadas</button>
-        <select id="filtro-linha" aria-label="Linha"><option value="">Todas as linhas</option></select>
+    <!-- OCORRÊNCIAS -->
+    <section id="aba-ocorrencias" class="aba" role="tabpanel" aria-label="Ocorrências" hidden>
+      <div class="filtros-fixos">
+        <div class="filtros" role="group" aria-label="Filtrar ocorrências">
+          <button class="chip ativo" data-tipo="todas">Todas</button>
+          <button class="chip" data-tipo="estatal">Estatais</button>
+          <button class="chip" data-tipo="privada">Privadas</button>
+          <button class="chip" data-grave="1">Só graves</button>
+          <select id="filtro-linha" aria-label="Linha"><option value="">Todas as linhas</option></select>
+        </div>
+        <p class="nota" id="contagem"></p>
       </div>
       <ol id="ocorrencias" class="lista"></ol>
-      <button id="mais" class="mais" hidden>Mostrar mais</button>
+      <div id="sentinela" class="sentinela" aria-hidden="true"></div>
     </section>
 
-    <section class="bloco">
-      <h2>Comparações</h2>
-      <h3>Antes e depois da concessão</h3>
-      <div id="grafico-concessao" class="grafico"></div>
-      <h3>Falhas em 2026 por linha</h3>
-      <div id="grafico-2026" class="grafico"></div>
-      <h3>Desde o início do monitoramento</h3>
-      <div id="monitoramento"></div>
+    <!-- COMPARAÇÕES -->
+    <section id="aba-comparacoes" class="aba" role="tabpanel" aria-label="Comparações" hidden>
+      <article class="bloco">
+        <h2>Antes e depois da concessão</h2>
+        <p class="nota">Média mensal de falhas no último período da CPTM e no primeiro período da concessionária, na mesma linha.</p>
+        <div id="grafico-concessao" class="grafico"></div>
+      </article>
+      <article class="bloco">
+        <h2>Falhas em 2026 por linha</h2>
+        <div id="grafico-2026" class="grafico"></div>
+      </article>
+      <article class="bloco">
+        <h2>Desde o início do monitoramento</h2>
+        <div id="monitoramento"></div>
+      </article>
     </section>
 
-    <section class="bloco sobre">
-      <h2>Sobre os dados</h2>
-      <ul>
-        <li><strong>Agora:</strong> leitura automática, por ordem de prioridade, do <a href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/">Direto do Metrô</a>, do site da <a href="https://www.tictrens.com.br/">TIC Trens</a>, da <a href="https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/">página de status da ARTESP</a> (linhas 6, 8, 9, 11, 12 e 13) e do site da ViaMobilidade. A Linha 10 (CPTM) ainda não tem fonte automática; para ela, o feed do <a href="https://diariodostrilhos.com/">Diário dos Trilhos</a> e o boletim diário trazem as ocorrências.</li>
-        <li><strong>Ocorrências e boletim:</strong> consolidados todo dia por volta das 7h30 por um agente (Claude), que cruza o registro automático com a imprensa e cita a fonte de cada falha.</li>
-        <li><strong>Comparações:</strong> levantamentos da TV Globo e contagem própria. A média mensal antes e depois da concessão compara janelas diferentes em cada linha; os detalhes estão no <a href="https://github.com/douugr/de-olho-nos-trilhos#metodologia">README</a>.</li>
-        <li>As ocorrências de 2026 anteriores a 07/12 são uma seleção dos casos de maior repercussão, não a lista completa.</li>
-      </ul>
-      <p class="nota">Projeto independente, sem vínculo com as operadoras. Código e dados no <a href="https://github.com/douugr/de-olho-nos-trilhos">GitHub</a>.</p>
+    <!-- SOBRE -->
+    <section id="aba-sobre" class="aba" role="tabpanel" aria-label="Sobre" hidden>
+      <article class="bloco">
+        <h2>De onde vêm os dados</h2>
+        <dl class="fontes">
+          <dt>Situação agora</dt>
+          <dd>Leitura automática a cada 30 minutos, por ordem de prioridade: <a href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/">Direto do Metrô</a> (linhas 1, 2, 3, 4, 5, 15 e 17), site da <a href="https://www.tictrens.com.br/">TIC Trens</a> (Linha 7), <a href="https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/">página de status da ARTESP</a> (linhas 6, 8, 9, 11, 12 e 13) e site da ViaMobilidade, como reserva. A Linha 10 (CPTM) ainda não tem fonte automática.</dd>
+          <dt>Notícias</dt>
+          <dd>Feed do <a href="https://diariodostrilhos.com/">Diário dos Trilhos</a>, lido junto com o status.</dd>
+          <dt>Ocorrências e boletim</dt>
+          <dd>Consolidados todo dia por volta das 7h30 por um agente (Claude), que cruza o registro automático com a imprensa e cita a fonte de cada falha.</dd>
+          <dt>Comparações</dt>
+          <dd>Levantamentos da TV Globo e contagem própria.</dd>
+        </dl>
+      </article>
+      <article class="bloco">
+        <h2>Como ler os números</h2>
+        <ul>
+          <li>Cada falha é atribuída à operadora que estava na linha naquele dia. As linhas 11, 12 e 13 foram da CPTM na maior parte de 2026.</li>
+          <li>O antes e depois da concessão compara janelas diferentes em cada linha. O número das linhas 11 e 12 é uma estimativa com poucos dias de operação da Trivia.</li>
+          <li>As ocorrências anteriores a 07/12/2026 são uma seleção dos casos de maior repercussão. A partir dessa data, o registro é diário.</li>
+          <li>Nenhuma contagem é ponderada por passageiros ou extensão da linha.</li>
+        </ul>
+        <p class="nota">Detalhes no <a href="https://github.com/douugr/de-olho-nos-trilhos#metodologia">README</a>. Projeto independente, sem vínculo com as operadoras.</p>
+      </article>
     </section>
   </main>
 
