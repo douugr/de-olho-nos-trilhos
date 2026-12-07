@@ -6,3 +6,9 @@
 {"ts": "2026-12-07T11:17-03:00", "linha": "5", "de": null, "para": "normal", "status": "Operação Normal", "fonte": "Direto do Metrô"}
 {"ts": "2026-12-07T11:17-03:00", "linha": "17", "de": null, "para": "informativo", "status": "Operação Transitória", "fonte": "Direto do Metrô"}
 {"ts": "2026-12-07T11:17-03:00", "linha": "7", "de": null, "para": "normal", "status": "Operação Normal", "fonte": "TIC Trens"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "6", "de": "sem_fonte", "para": "informativo", "status": "Operação especial", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "8", "de": "sem_fonte", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "9", "de": "sem_fonte", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "11", "de": "sem_fonte", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "12", "de": "sem_fonte", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-07T11:37-03:00", "linha": "13", "de": "sem_fonte", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}

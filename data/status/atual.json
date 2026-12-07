@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-07T11:17-03:00",
+ "verificado_em": "2026-12-07T11:37-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -38,10 +38,12 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "6": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação especial",
+   "nivel": "informativo",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 10:03",
+   "desde": "2026-12-07T11:37-03:00"
   },
   "17": {
    "status": "Operação Transitória",
@@ -56,16 +58,20 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 06:43",
+   "desde": "2026-12-07T11:37-03:00"
   },
   "9": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 08:33",
+   "desde": "2026-12-07T11:37-03:00"
   },
   "10": {
    "status": null,
@@ -74,23 +80,33 @@
    "desde": null
   },
   "11": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 06:43",
+   "desde": "2026-12-07T11:37-03:00"
   },
   "12": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 06:43",
+   "desde": "2026-12-07T11:37-03:00"
   },
   "13": {
-   "status": null,
-   "nivel": "sem_fonte",
-   "fonte": null,
-   "desde": null
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "07/12 04:03",
+   "desde": "2026-12-07T11:37-03:00"
   }
  },
- "erros": {}
+ "erros": {
+  "Próximo Trem": "URLError: <urlopen error timed out>",
+  "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
+ },
+ "divergencias": {}
 }
