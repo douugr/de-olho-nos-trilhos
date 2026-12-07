@@ -33,7 +33,7 @@ h2 { margin: 0 0 8px; font-size: 1.25rem; }
 h3 { margin: 22px 0 6px; font-size: 1rem; }
 .nota { color: var(--suave); font-size: 0.85rem; margin: 0 0 12px; }
 
-.boletim { border-left: 4px solid var(--acento); }
+.boletim { border-left: 4px solid var(--acento); margin-top: 0; }
 .boletim h4 { margin: 14px 0 4px; font-size: 0.95rem; }
 .boletim ul { margin: 0; padding-left: 18px; }
 
@@ -91,6 +91,8 @@ select { font: inherit; font-size: 0.85rem; padding: 4px 8px; border-radius: 8px
 
 /* Agora */
 .resumo-agora { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.link-boletim { grid-column: 1 / -1; text-decoration: none; border-left: 4px solid var(--acento); }
+.link-boletim strong { margin-right: 6px; font-size: 0.95rem; }
 .resumo-item { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 10px 12px; font-size: 0.85rem; color: var(--suave); }
 .resumo-item strong { color: var(--texto); font-size: 1.05rem; }
 .resumo-item.ok { border-left: 4px solid var(--ok); }

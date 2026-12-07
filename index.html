@@ -17,6 +17,7 @@
   <nav class="abas" role="tablist" aria-label="Seções">
     <div class="wrap abas-linha">
       <a role="tab" href="#agora" data-aba="agora">Agora</a>
+      <a role="tab" href="#boletim" data-aba="boletim">Boletim</a>
       <a role="tab" href="#ocorrencias" data-aba="ocorrencias">Ocorrências</a>
       <a role="tab" href="#comparacoes" data-aba="comparacoes">Comparações</a>
       <a role="tab" href="#sobre" data-aba="sobre">Sobre</a>
@@ -28,7 +29,13 @@
     <section id="aba-agora" class="aba" role="tabpanel" aria-label="Agora">
       <div class="resumo-agora" id="resumo-agora"></div>
 
-      <article id="boletim" class="bloco boletim" hidden>
+      <div id="agora"></div>
+      <p class="nota" id="verificado">Carregando…</p>
+    </section>
+
+    <!-- BOLETIM -->
+    <section id="aba-boletim" class="aba" role="tabpanel" aria-label="Boletim do dia" hidden>
+      <article id="boletim" class="bloco boletim">
         <div class="boletim-cabeca">
           <h2>Boletim do dia</h2>
           <span class="nota" id="boletim-gerado"></span>
@@ -39,9 +46,8 @@
           <div><h3 id="boletim-manha-titulo">Hoje cedo</h3><ul id="boletim-manha" class="mini"></ul></div>
         </div>
       </article>
-
-      <div id="agora"></div>
-      <p class="nota" id="verificado">Carregando…</p>
+      <p class="nota" id="boletim-vazio" hidden>O primeiro boletim sai às 7h30.</p>
+      <p class="nota">O boletim é preparado todo dia por volta das 7h30 por um agente (Claude), que junta o registro automático das linhas com as notícias e cita a fonte de cada falha.</p>
     </section>
 
     <!-- OCORRÊNCIAS -->

@@ -47,7 +47,7 @@
   }
 
   // ---------- Abas ----------
-  const ABAS = ["agora", "ocorrencias", "comparacoes", "sobre"];
+  const ABAS = ["agora", "boletim", "ocorrencias", "comparacoes", "sobre"];
   function abrirAba() {
     const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "agora";
     ABAS.forEach((a) => { $(`#aba-${a}`).hidden = a !== atual; });
@@ -62,7 +62,7 @@
 
   // ---------- Boletim ----------
   function renderBoletim(b) {
-    if (!b) return;
+    if (!b) { $("#boletim").hidden = true; $("#boletim-vazio").hidden = false; return; }
     const item = (o) => `<li><span class="pill-linha">${esc(o.linhas.join(", "))}</span> <span>${esc(o.descricao)}
       <span class="op">${esc(o.operadora || "")}${o.fonte ? ` · <a href="${esc(o.fonte.url)}">fonte</a>` : ""}</span></span></li>`;
     const lista = (el, itens, vazio) => { $(el).innerHTML = itens?.length ? itens.map(item).join("") : `<li class="nota">${vazio}</li>`; };
@@ -73,6 +73,9 @@
     lista("#boletim-ontem", b.ontem, "Nenhuma falha registrada.");
     lista("#boletim-manha", b.manha, "Nenhuma falha até agora.");
     $("#boletim").hidden = false;
+    const n = (b.ontem?.length || 0) + (b.manha?.length || 0);
+    $("#resumo-agora").insertAdjacentHTML("beforeend",
+      `<a class="resumo-item link-boletim" href="#boletim"><strong>Boletim do dia</strong> ${n} ${n === 1 ? "falha" : "falhas"} entre ontem e hoje cedo →</a>`);
   }
 
   // ---------- Agora ----------
@@ -270,8 +273,8 @@
     if (!linhas) { $("#verificado").textContent = "Não foi possível carregar os dados."; return; }
     const linhasPorId = Object.fromEntries(linhas.map((l) => [l.id, l]));
     const lista = prepararOcorrencias(ocorrencias || [], linhasPorId, refs);
-    renderBoletim(boletim);
     renderAgora(linhas, atual, noticias);
+    renderBoletim(boletim);
     renderOcorrencias(lista, linhasPorId);
     const desenharGraficos = () => { graficoConcessao(refs?.antes_depois); grafico2026(refs?.globo_2026, linhasPorId); };
     let ultimaLargura = 0;
