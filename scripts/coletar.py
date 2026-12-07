@@ -3,7 +3,9 @@
 
 Roda no GitHub Actions a cada ~30 min. Só usa a biblioteca padrão.
 
-- Lê a situação das linhas nas fontes oficiais que publicam status em texto.
+- Lê a situação das linhas em várias fontes, por ordem de prioridade: Direto do Metrô,
+  TIC Trens, página pública da ARTESP, backend do app Próximo Trem e site da ViaMobilidade.
+  A primeira fonte que traz a linha vence; discordâncias ficam em "divergencias".
 - Lê o feed RSS do Diário dos Trilhos (notícias de trens e metrô).
 - Grava data/status/atual.json, acrescenta mudanças de status em
   data/status/eventos.jsonl e guarda as notícias em data/feed/noticias.json.
@@ -32,6 +34,9 @@ UA = "Mozilla/5.0 (compatible; DeOlhoNosTrilhos/1.0; +https://github.com/douugr/
 FONTE_METRO = "https://www.metro.sp.gov.br/wp-content/themes/metrosp/direto-metro.php?embed=1"
 FONTE_TIC = "https://www.tictrens.com.br/"
 FONTE_FEED = "https://diariodostrilhos.com/feed/"
+FONTE_ARTESP = "https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/"
+FONTE_PROXIMO_TREM = "https://apim-proximotrem-prd-brazilsouth-001.azure-api.net/api/v1/lines"
+FONTE_VIAMOBILIDADE = "https://www.viamobilidade.com.br/"
 
 # Nome da linha como aparece no Direto do Metrô -> id
 NOMES_METRO = {"Azul": "1", "Verde": "2", "Vermelha": "3", "Amarela": "4",
@@ -81,7 +86,8 @@ def classificar(status: str) -> str:
         return "normal"
     if "transitori" in s or "especial" in s or "programad" in s:
         return "informativo"
-    if any(p in s for p in ("reduzid", "parcial", "intervalo", "lentid", "alterad", "restri", "via unica", "falha")):
+    if any(p in s for p in ("reduzid", "parcial", "intervalo", "lentid", "alterad", "restri", "via unica", "falha",
+                            "impacto", "ocorrencia", "paese")):
         return "alterada"
     return "desconhecido"
 
@@ -119,6 +125,74 @@ def ler_tic() -> dict[str, dict]:
     s = STATUS_RE.search(m.group(1))
     status = s.group(1).strip() if s else m.group(1).strip()[:60]
     return {"7": {"status": status, "nivel": classificar(status), "fonte": "TIC Trens"}}
+
+
+def ler_artesp() -> dict[str, dict]:
+    """Página pública de status da ARTESP (concessionárias fiscalizadas: linhas 4 a 9)."""
+    texto = texto_puro(baixar(FONTE_ARTESP))
+    cabecalhos = list(re.finditer(r"Linha\s+(\d{1,2})\s*-\s*[A-Za-zÀ-ÿ]+", texto))
+    resultado = {}
+    for i, m in enumerate(cabecalhos):
+        lid = m.group(1)
+        if lid not in VALIDAS or lid in resultado:
+            continue
+        fim = cabecalhos[i + 1].start() if i + 1 < len(cabecalhos) else len(texto)
+        bloco = texto[m.end():fim]
+        sit = re.search(r"Situa[çc][ãa]o:\s*(.+?)(?:\s{2,}|$)", bloco)
+        st = STATUS_RE.search(bloco)
+        status = (st.group(1) if st else (sit.group(1) if sit else "")).strip()[:80]
+        desde = re.search(r"Situa[çc][ãa]o desde\s+(\d{2}/\d{2}\s+\d{2}:\d{2})", bloco)
+        detalhe = sit.group(1).strip()[:300] if sit and sit.group(1).strip() != status else None
+        if status:
+            resultado[lid] = {"status": status, "nivel": classificar(status), "fonte": "ARTESP",
+                              "descricao": detalhe, "desde_fonte": desde.group(1) if desde else None}
+    if not resultado:
+        raise ValueError("nenhuma linha encontrada na página da ARTESP")
+    return resultado
+
+
+def ler_proximo_trem() -> dict[str, dict]:
+    """Backend do app oficial 'Próximo Trem' (não documentado; cobre as 15 linhas)."""
+    dados = json.loads(baixar(FONTE_PROXIMO_TREM))
+    resultado = {}
+    for item in dados.get("Data") or dados.get("data") or []:
+        lid = str(item.get("Code") or item.get("code") or "").strip()
+        status = str(item.get("StatusLabel") or item.get("statusLabel") or "").strip()
+        if lid in VALIDAS and status:
+            desc = str(item.get("Description") or "").strip()
+            resultado[lid] = {"status": status, "nivel": classificar(status), "fonte": "Próximo Trem",
+                              "descricao": desc[:300] if desc and desc != status else None}
+    if not resultado:
+        raise ValueError("resposta do Próximo Trem sem linhas")
+    return resultado
+
+
+def ler_viamobilidade() -> dict[str, dict]:
+    """Raspagem do site da ViaMobilidade/Motiva (reserva)."""
+    pagina = baixar(FONTE_VIAMOBILIDADE)
+    resultado = {}
+    for m in re.finditer(r'<li[^>]*class="[^"]*\bline-(\d{1,2})\b[^"]*"[^>]*>(.*?)</li>', pagina, re.S | re.I):
+        lid, bloco = m.group(1), m.group(2)
+        st = re.search(r'class="[^"]*\bstatus\b[^"]*"[^>]*>(.*?)</', bloco, re.S | re.I)
+        status = texto_puro(st.group(1)) if st else ""
+        desc = re.search(r"<p[^>]*>(.*?)</p>", bloco, re.S | re.I)
+        if lid in VALIDAS and status:
+            d = texto_puro(desc.group(1)) if desc else ""
+            resultado[lid] = {"status": status[:80], "nivel": classificar(status), "fonte": "ViaMobilidade",
+                              "descricao": d[:300] or None}
+    if not resultado:
+        raise ValueError("blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)")
+    return resultado
+
+
+# Ordem de prioridade: a primeira fonte que trouxer a linha vence; as outras servem de conferência.
+FONTES = (
+    ("Direto do Metrô", lambda: ler_metro()),
+    ("TIC Trens", lambda: ler_tic()),
+    ("ARTESP", lambda: ler_artesp()),
+    ("Próximo Trem", lambda: ler_proximo_trem()),
+    ("ViaMobilidade", lambda: ler_viamobilidade()),
+)
 
 
 LINHA_RE = re.compile(r"Linha\s+(\d{1,2})\b|\b(\d{1,2})-(?:Azul|Verde|Vermelha|Amarela|Lil[aá]s|Laranja|Rubi|Diamante|"
@@ -184,30 +258,40 @@ def main() -> int:
     ant_linhas = anterior.get("linhas", {})
 
     leituras: dict[str, dict] = {}
+    conferencia: dict[str, list] = {}
     erros = {}
-    for nome, func in (("Direto do Metrô", ler_metro), ("TIC Trens", ler_tic)):
+    for nome, func in FONTES:
         try:
-            leituras.update(func())
+            for lid, leitura in func().items():
+                conferencia.setdefault(lid, []).append({"fonte": nome, "nivel": leitura["nivel"], "status": leitura["status"]})
+                leituras.setdefault(lid, leitura)
         except Exception as e:  # noqa: BLE001 - uma fonte nunca derruba as outras
             erros[nome] = f"{type(e).__name__}: {e}"[:300]
+    divergencias = {lid: lst for lid, lst in conferencia.items()
+                    if len({x["nivel"] for x in lst if x["nivel"] != "desconhecido"}) > 1}
 
     atual_linhas = {}
     eventos = []
     for l in linhas:
         lid = l["id"]
         leitura = leituras.get(lid)
-        if leitura is None:
-            atual_linhas[lid] = {"status": None, "nivel": "sem_fonte", "fonte": None, "desde": None}
-            continue
         prev = ant_linhas.get(lid, {})
-        mudou = prev.get("nivel") != leitura["nivel"] or prev.get("status") != leitura["status"]
+        if leitura is None:
+            if prev.get("nivel") not in (None, "sem_fonte"):
+                atual_linhas[lid] = {**prev, "desatualizado": True}  # fonte fora do ar: mantém a última leitura
+            else:
+                atual_linhas[lid] = {"status": None, "nivel": "sem_fonte", "fonte": None, "desde": None}
+            continue
+        mudou = prev.get("nivel") != leitura["nivel"]
         desde = momento if mudou else prev.get("desde") or momento
         atual_linhas[lid] = {**leitura, "desde": desde}
         if mudou:
             eventos.append({"ts": momento, "linha": lid, "de": prev.get("nivel"), "para": leitura["nivel"],
-                            "status": leitura["status"], "fonte": leitura["fonte"]})
+                            "status": leitura["status"], "descricao": leitura.get("descricao"),
+                            "fonte": leitura["fonte"]})
 
-    salvar(DADOS / "status" / "atual.json", {"verificado_em": momento, "linhas": atual_linhas, "erros": erros})
+    estado = {"verificado_em": momento, "linhas": atual_linhas, "erros": erros, "divergencias": divergencias}
+    salvar(DADOS / "status" / "atual.json", estado)
     if eventos:
         with (DADOS / "status" / "eventos.jsonl").open("a", encoding="utf-8") as f:
             for ev in eventos:
@@ -223,7 +307,7 @@ def main() -> int:
         salvar(DADOS / "feed" / "noticias.json", todas)
     except Exception as e:  # noqa: BLE001
         erros["Diário dos Trilhos (RSS)"] = f"{type(e).__name__}: {e}"[:300]
-        salvar(DADOS / "status" / "atual.json", {"verificado_em": momento, "linhas": atual_linhas, "erros": erros})
+        salvar(DADOS / "status" / "atual.json", estado)
 
     print(f"{momento}: {len(leituras)} linhas lidas, {len(eventos)} mudanças, erros: {list(erros) or 'nenhum'}")
     return 0

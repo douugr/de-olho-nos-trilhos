@@ -14,12 +14,18 @@ Situação dos trens e do metrô de São Paulo e o histórico de falhas de cada 
 
 ## Fontes
 
-- [Direto do Metrô](https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/): status das linhas 1, 2, 3, 4, 5, 15 e 17.
-- [TIC Trens](https://www.tictrens.com.br/): status da Linha 7.
-- [Diário dos Trilhos](https://diariodostrilhos.com/) (feed RSS): notícias de todas as linhas, inclusive as que não publicam status aberto (6, 8, 9, 10, 11, 12 e 13).
-- Imprensa especializada e geral, consultada pelo agente diário.
+Lidas pelo coletor nesta ordem; a primeira que traz a linha vence, e as discordâncias ficam em `divergencias` no `data/status/atual.json`.
 
-O X/Twitter (ex.: @DiariodaCPTM) não é lido porque a API é paga. Dá para adicionar como fonte opcional no futuro.
+| Fonte | Linhas | Observação |
+| --- | --- | --- |
+| [Direto do Metrô](https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/) | 1, 2, 3, 4, 5, 15, 17 | Página oficial do Metrô |
+| [TIC Trens](https://www.tictrens.com.br/) | 7 | Site da concessionária |
+| [ARTESP – status das linhas](https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/) | 4 a 9 | Página pública da agência reguladora (a API exige chave, e as vagas estão esgotadas) |
+| Próximo Trem | todas | Backend do app oficial; não documentado, pode mudar sem aviso (endpoint visto no projeto [Vigia dos Trilhos](https://github.com/EnricoDiGioia/vigia-trilhos), MIT) |
+| [ViaMobilidade](https://www.viamobilidade.com.br/) | várias | Raspagem do site, só como reserva |
+| [Diário dos Trilhos](https://diariodostrilhos.com/) (RSS) | todas | Notícias; ajudam o agente diário a achar causas |
+
+O X/Twitter (ex.: @DiariodaCPTM) não é lido porque a API é paga.
 
 ## Dados
 

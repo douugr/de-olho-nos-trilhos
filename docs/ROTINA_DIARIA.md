@@ -12,7 +12,7 @@ Este arquivo é a instrução completa para a tarefa agendada do Claude. Siga na
 
 Use todas estas fontes e cruze as informações:
 
-1. **Registro automático** — `data/status/eventos.jsonl`: mudanças de status lidas pelo GitHub Actions (linhas 1, 2, 3, 4, 5, 15, 17 e 7). Junte eventos seguidos fora do normal numa única ocorrência, com início e fim.
+1. **Registro automático** — `data/status/eventos.jsonl`: mudanças de status lidas pelo GitHub Actions (todas as linhas com fonte ativa; veja o campo `fonte` e as `divergencias` em `data/status/atual.json`). Junte eventos seguidos fora do normal numa única ocorrência, com início e fim.
 2. **Feed** — `data/feed/noticias.json`: itens do Diário dos Trilhos com `possivel_falha: true` no período. Abra o link quando precisar de detalhes.
 3. **Busca na web** — pesquise as falhas de ONTEM e de HOJE em todas as linhas, cobrindo trens (7 a 13) e metrô (1 a 6, 15 e 17). Fontes preferidas: metrocptm.com.br, diariodotransporte.com.br, viatrolebus.com.br, diariodostrilhos.com, g1, Estadão, Folha, notas das operadoras.
 

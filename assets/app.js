@@ -72,6 +72,8 @@
           <div class="nome">${esc(l.id)} · ${esc(l.nome)}</div>
           <div class="op">${esc(l.operadora)} · ${l.tipo === "estatal" ? "estatal" : "privada"}</div>
           <span class="badge ${esc(st.nivel)}">${esc(rotulo)}</span>
+          ${st.descricao && st.nivel !== "normal" ? `<div class="noticia">${esc(st.descricao)}</div>` : ""}
+          ${st.fonte ? `<div class="op">fonte: ${esc(st.fonte)}${st.desatualizado ? " (fora do ar; última leitura)" : ""}</div>` : ""}
           ${noticia ? `<div class="noticia">Notícia recente: <a href="${esc(noticia.link)}">${esc(noticia.titulo)}</a></div>` : ""}
         </div>`;
       }).join("");
