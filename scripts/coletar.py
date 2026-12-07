@@ -4,7 +4,7 @@
 Roda no GitHub Actions a cada ~30 min. Só usa a biblioteca padrão.
 
 - Lê a situação das linhas em várias fontes, por ordem de prioridade: Direto do Metrô,
-  TIC Trens, página pública da ARTESP, backend do app Próximo Trem e site da ViaMobilidade.
+  TIC Trens, página pública da ARTESP e site da ViaMobilidade.
   A primeira fonte que traz a linha vence; discordâncias ficam em "divergencias".
 - Lê o feed RSS do Diário dos Trilhos (notícias de trens e metrô).
 - Grava data/status/atual.json, acrescenta mudanças de status em
@@ -35,11 +35,6 @@ FONTE_METRO = "https://www.metro.sp.gov.br/wp-content/themes/metrosp/direto-metr
 FONTE_TIC = "https://www.tictrens.com.br/"
 FONTE_FEED = "https://diariodostrilhos.com/feed/"
 FONTE_ARTESP = "https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/"
-# Dois endereços do mesmo backend do app Próximo Trem; tenta um e depois o outro.
-FONTES_PROXIMO_TREM = (
-    "https://fde-proximotrem-prd-hhbqdtdzdyhtgxhr.a01.azurefd.net/api/v1/lines",
-    "https://apim-proximotrem-prd-brazilsouth-001.azure-api.net/api/v1/lines",
-)
 FONTE_VIAMOBILIDADE = "https://www.viamobilidade.com.br/"
 
 # Nome da linha como aparece no Direto do Metrô -> id
@@ -155,31 +150,6 @@ def ler_artesp() -> dict[str, dict]:
     return resultado
 
 
-def ler_proximo_trem() -> dict[str, dict]:
-    """Backend do app oficial 'Próximo Trem' (não documentado; cobre as 15 linhas)."""
-    falhas = []
-    dados = {}
-    for url in FONTES_PROXIMO_TREM:
-        try:
-            dados = json.loads(baixar(url, timeout=40))
-            break
-        except Exception as e:  # noqa: BLE001
-            falhas.append(f"{url.split('/')[2]}: {type(e).__name__}: {e}")
-    else:
-        raise ConnectionError("; ".join(falhas))
-    resultado = {}
-    for item in dados.get("Data") or dados.get("data") or []:
-        lid = str(item.get("Code") or item.get("code") or "").strip()
-        status = str(item.get("StatusLabel") or item.get("statusLabel") or "").strip()
-        if lid in VALIDAS and status:
-            desc = str(item.get("Description") or "").strip()
-            resultado[lid] = {"status": status, "nivel": classificar(status), "fonte": "Próximo Trem",
-                              "descricao": desc[:300] if desc and desc != status else None}
-    if not resultado:
-        raise ValueError("resposta do Próximo Trem sem linhas")
-    return resultado
-
-
 def ler_viamobilidade() -> dict[str, dict]:
     """Raspagem do site da ViaMobilidade/Motiva (reserva)."""
     pagina = baixar(FONTE_VIAMOBILIDADE)
@@ -203,7 +173,6 @@ FONTES = (
     ("Direto do Metrô", lambda: ler_metro()),
     ("TIC Trens", lambda: ler_tic()),
     ("ARTESP", lambda: ler_artesp()),
-    ("Próximo Trem", lambda: ler_proximo_trem()),
     ("ViaMobilidade", lambda: ler_viamobilidade()),
 )
 

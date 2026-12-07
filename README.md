@@ -20,12 +20,11 @@ Lidas pelo coletor nesta ordem; a primeira que traz a linha vence, e as discord�
 | --- | --- | --- |
 | [Direto do Metrô](https://www.metro.sp.gov.br/pt_BR/sua-viagem/direto-metro/) | 1, 2, 3, 4, 5, 15, 17 | Página oficial do Metrô |
 | [TIC Trens](https://www.tictrens.com.br/) | 7 | Site da concessionária |
-| [ARTESP – status das linhas](https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/) | 4 a 9 | Página pública da agência reguladora (a API exige chave, e as vagas estão esgotadas) |
-| Próximo Trem | todas | Backend do app oficial; não documentado, pode mudar sem aviso (endpoint visto no projeto [Vigia dos Trilhos](https://github.com/EnricoDiGioia/vigia-trilhos), MIT) |
+| [ARTESP – status das linhas](https://ccm.artesp.sp.gov.br/metroferroviario/status-linhas/) | 4, 5, 6, 8, 9, 11, 12, 13 | Página pública da agência reguladora (a API exige chave, e as vagas estão esgotadas) |
 | [ViaMobilidade](https://www.viamobilidade.com.br/) | várias | Raspagem do site, só como reserva |
 | [Diário dos Trilhos](https://diariodostrilhos.com/) (RSS) | todas | Notícias; ajudam o agente diário a achar causas |
 
-O X/Twitter (ex.: @DiariodaCPTM) não é lido porque a API é paga.
+A Linha 10 (CPTM) ainda não tem fonte automática de status; ela aparece pelo feed de notícias e pelo boletim diário. O X/Twitter (ex.: @DiariodaCPTM) não é lido porque a API é paga.
 
 ## Dados
 
