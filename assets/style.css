@@ -118,3 +118,4 @@ select { font: inherit; font-size: 0.85rem; padding: 4px 8px; border-radius: 8px
 .fontes dd { margin: 2px 0 0; }
 
 @media (max-width: 600px) { .bloco { padding: 14px; } .lista li { grid-template-columns: 1fr; gap: 2px; } .resumo-agora { grid-template-columns: 1fr 1fr 1fr; } .resumo-agora .resumo-item:first-child { grid-column: 1 / -1; } .abas a { padding: 10px 10px; } .lista .quando .hora { display: inline; } .lista .quando .hora::before { content: " · "; } .lista .quando { font-size: 0.78rem; } .boletim-colunas { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .so-largo { display: none; } .so-celular { display: block; font-size: 0.75rem; color: var(--suave); } }
