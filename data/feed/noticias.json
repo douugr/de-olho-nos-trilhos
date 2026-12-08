@@ -1,5 +1,61 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=46834",
+  "titulo": "Linha 15-Prata teve falha nesta terça (8)",
+  "link": "https://diariodostrilhos.com/2026/12/08/linha-15-prata-teve-falha-nesta-terca-8/",
+  "publicado": "2026-12-08T06:17-03:00",
+  "resumo": "O problema durou cerca de dez minutos no começo desta manhã. Publicado: 08/12/2026 às 06h17Uma falha com trem na estação Camilo Haddad, impactou no atendimento da Linha 15-Prata do Metrô, no começo da manhã desta terça-feira (8). Por volta das 6h, a estatal metroviária comunicou em seus canais oficiais o problema, destacando que toda a […]",
+  "categorias": [
+   "MONOTRILHO",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 15-PRATA",
+   "METRÔ DE SÃO PAULO"
+  ],
+  "linhas": [
+   "15"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46832",
+  "titulo": "Falha impacta a Linha 9-Esmeralda nesta terça (8)",
+  "link": "https://diariodostrilhos.com/2026/12/08/falha-impacta-a-linha-9-esmeralda-nesta-terca-8/",
+  "publicado": "2026-12-08T06:07-03:00",
+  "resumo": "O atendimento é feito com intervalos maiores em toda a linha.Publicado: 08/12/2026 – Atualizado às 09h50A ViaMobilidade informou perto das 5h45, que a Linha 9-Esmeralda de trens tem problemas para realizar o atendimento aos passageiros nesta terça-feira (8). Houve uma falha no sistema de sinalização na região da estação João Dias, impactando toda a viagem, […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 9-ESMERALDA",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "9"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46829",
+  "titulo": "Linha 12-Safira tem mais um dia de problemas na operação",
+  "link": "https://diariodostrilhos.com/2026/12/08/linha-12-safira-tem-mais-um-dia-de-problemas-na-operacao/",
+  "publicado": "2026-12-08T05:41-03:00",
+  "resumo": "Circulação registrou maiores intervalos na manhã desta terça (8). Publicado: 08/12/2026 – Atualizado às 09h50Mais um dia em que os passageiros da Linha 12-Safira da Trivia Trens enfrentaram problemas no atendimento aos passageiros, com nova falha nesta terça-feira (8). Por volta das 5h30, a concessionária informou o registro de problemas em equipamento de via e […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 12-SAFIRA"
+  ],
+  "linhas": [
+   "12"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=46804",
   "titulo": "Linha 11-Coral teve problemas não informados pela Trivia nesta segunda (7)",
   "link": "https://diariodostrilhos.com/2026/12/07/linha-11-coral-teve-problemas-nao-informados-pela-trivia-nesta-segunda-7/",
