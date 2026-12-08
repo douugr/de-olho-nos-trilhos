@@ -1,55 +1,55 @@
 {
- "verificado_em": "2026-12-07T11:37-03:00",
+ "verificado_em": "2026-12-08T00:41-03:00",
  "linhas": {
   "1": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "2": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "3": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "15": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "4": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "5": {
-   "status": "Operação Normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "6": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 10:03",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "07/12 15:03",
+   "desde": "2026-12-08T00:41-03:00"
   },
   "17": {
-   "status": "Operação Transitória",
-   "nivel": "informativo",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-07T11:17-03:00"
+   "desde": "2026-12-08T00:41-03:00"
   },
   "7": {
    "status": "Operação Normal",
@@ -58,20 +58,20 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 06:43",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "08/12 00:03",
+   "desde": "2026-12-08T00:41-03:00"
   },
   "9": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 08:33",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "08/12 00:03",
+   "desde": "2026-12-08T00:41-03:00"
   },
   "10": {
    "status": null,
@@ -80,33 +80,45 @@
    "desde": null
   },
   "11": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 06:43",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "08/12 00:03",
+   "desde": "2026-12-08T00:41-03:00"
   },
   "12": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 06:43",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "08/12 00:03",
+   "desde": "2026-12-08T00:41-03:00"
   },
   "13": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "07/12 04:03",
-   "desde": "2026-12-07T11:37-03:00"
+   "desde_fonte": "08/12 00:03",
+   "desde": "2026-12-08T00:41-03:00"
   }
  },
  "erros": {
-  "Próximo Trem": "URLError: <urlopen error timed out>",
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {}
+ "divergencias": {
+  "7": [
+   {
+    "fonte": "TIC Trens",
+    "nivel": "normal",
+    "status": "Operação Normal"
+   },
+   {
+    "fonte": "ARTESP",
+    "nivel": "encerrada",
+    "status": "Operação encerrada"
+   }
+  ]
+ }
 }
