@@ -56,3 +56,15 @@
 {"ts": "2026-12-10T01:23-03:00", "linha": "11", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-10T01:23-03:00", "linha": "12", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-10T01:23-03:00", "linha": "13", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "1", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "2", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "3", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "15", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "4", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "5", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "17", "de": "encerrada", "para": "informativo", "status": "Operação Transitória", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "8", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "9", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "11", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "12", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-10T16:57-03:00", "linha": "13", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
