@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-13T20:22-03:00",
+ "verificado_em": "2026-12-14T07:54-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -46,10 +46,10 @@
    "desde": "2026-12-10T01:23-03:00"
   },
   "17": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação Transitória",
+   "nivel": "informativo",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-13T04:49-03:00"
+   "desde": "2026-12-14T07:54-03:00"
   },
   "7": {
    "status": "Operação Normal",
@@ -58,12 +58,12 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": null,
-   "desde": "2026-12-13T20:22-03:00"
+   "desde_fonte": "14/12 04:03",
+   "desde": "2026-12-14T07:54-03:00"
   },
   "9": {
    "status": "Operação normal",
@@ -80,19 +80,19 @@
    "desde": null
   },
   "11": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "13/12 04:03",
-   "desde": "2026-12-13T04:49-03:00"
+   "desde_fonte": "14/12 04:03",
+   "desde": "2026-12-14T07:54-03:00"
   },
   "12": {
    "status": "Operação normal",
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "13/12 10:03",
+   "desde_fonte": "14/12 04:03",
    "desde": "2026-12-13T20:22-03:00"
   },
   "13": {
@@ -100,25 +100,12 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "13/12 04:03",
+   "desde_fonte": "14/12 04:03",
    "desde": "2026-12-12T15:41-03:00"
   }
  },
  "erros": {
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {
-  "7": [
-   {
-    "fonte": "TIC Trens",
-    "nivel": "normal",
-    "status": "Operação Normal"
-   },
-   {
-    "fonte": "ARTESP",
-    "nivel": "informativo",
-    "status": "Operação especial"
-   }
-  ]
- }
+ "divergencias": {}
 }
