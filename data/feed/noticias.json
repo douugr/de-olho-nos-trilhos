@@ -1,5 +1,45 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=46914",
+  "titulo": "Rompimento de cabo paralisou parcialmente Linha 8-Diamante na noite desta segunda (14)",
+  "link": "https://diariodostrilhos.com/2026/12/14/rompimento-de-cabo-paralisou-parcialmente-linha-8-diamante-na-noite-desta-segunda-14/",
+  "publicado": "2026-12-14T22:08-03:00",
+  "resumo": "Atendimento é realizado com maiores intervalos e PAESE foi ativado. Publicado: 14/12/2026 às 22h06 A noite de problemas nas linhas da ViaMobilidade continua, com a paralisação de um trecho da Linha 8-Diamante, registrada perto das 21 horas desta segunda-feira (14). De acrdo com a empresa, na região de Presidente Altino houve o rompimento de um […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 8-DIAMANTE",
+   "PAESE",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "8"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46910",
+  "titulo": "Linha 9-Esmeralda da ViaMobilidade tem caos devido paralisação nesta segunda (14)",
+  "link": "https://diariodostrilhos.com/2026/12/14/linha-9-esmeralda-da-viamobilidade-tem-caos-devido-paralisacao-nesta-segunda-14/",
+  "publicado": "2026-12-14T19:37-03:00",
+  "resumo": "PAESE foi acionado e Polícia Militar reforça a segurança em várias estações para evitar tumultos. Publicado: 14/12/2026 – Atualizado às 22h32Um verdadeiro caos foi causado pela ViaMobilidade na Linha 9-Esmeralda desde o final da tarde desta segunda-feira (14), com a paralisação do atendimento. Pouco depois das 17h30, um cabo do sistema de energia se rompeu […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 9-ESMERALDA",
+   "PAESE",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "9"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=46906",
   "titulo": "Alagamento e pessoa na via afetaram Linha 7-Rubi nesta sexta (11)",
   "link": "https://diariodostrilhos.com/2026/12/11/alagamento-altera-operacao-da-linha-7-rubi-nesta-sexta-11/",
