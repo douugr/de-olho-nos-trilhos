@@ -1,55 +1,64 @@
 {
- "verificado_em": "2026-12-16T11:59-03:00",
+ "verificado_em": "2026-12-16T19:31-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
    "nivel": "normal",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde": "2026-12-16T11:59-03:00",
+   "desatualizado": true
   },
   "2": {
    "status": "Operação Normal",
    "nivel": "normal",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde": "2026-12-16T11:59-03:00",
+   "desatualizado": true
   },
   "3": {
    "status": "Operação Normal",
    "nivel": "normal",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde": "2026-12-16T11:59-03:00",
+   "desatualizado": true
   },
   "15": {
    "status": "Operação Normal",
    "nivel": "normal",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde": "2026-12-16T11:59-03:00",
+   "desatualizado": true
   },
   "4": {
-   "status": "Operação Normal",
+   "status": "Operação normal",
    "nivel": "normal",
-   "fonte": "Direto do Metrô",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "16/12 04:43",
    "desde": "2026-12-16T11:59-03:00"
   },
   "5": {
-   "status": "Operação Normal",
+   "status": "Operação normal",
    "nivel": "normal",
-   "fonte": "Direto do Metrô",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "16/12 04:43",
    "desde": "2026-12-16T11:59-03:00"
   },
   "6": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "16/12 10:03",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde_fonte": "16/12 15:03",
+   "desde": "2026-12-16T19:31-03:00"
   },
   "17": {
    "status": "Operação Transitória",
    "nivel": "informativo",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-16T11:59-03:00"
+   "desde": "2026-12-16T11:59-03:00",
+   "desatualizado": true
   },
   "7": {
    "status": "Operação Normal",
@@ -58,12 +67,12 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": null,
-   "desde": "2026-12-16T11:59-03:00"
+   "desde_fonte": "16/12 14:03",
+   "desde": "2026-12-16T19:31-03:00"
   },
   "9": {
    "status": "Operação normal",
@@ -105,7 +114,21 @@
   }
  },
  "erros": {
+  "Direto do Metrô": "TimeoutError: The read operation timed out",
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {}
+ "divergencias": {
+  "7": [
+   {
+    "fonte": "TIC Trens",
+    "nivel": "normal",
+    "status": "Operação Normal"
+   },
+   {
+    "fonte": "ARTESP",
+    "nivel": "alterada",
+    "status": "Velocidade Reduzida"
+   }
+  ]
+ }
 }
