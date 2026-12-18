@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-18T13:00-03:00",
+ "verificado_em": "2026-12-18T17:40-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -38,12 +38,12 @@
    "desde": "2026-12-18T06:55-03:00"
   },
   "6": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "18/12 10:03",
-   "desde": "2026-12-18T13:00-03:00"
+   "desde_fonte": "18/12 15:03",
+   "desde": "2026-12-18T17:40-03:00"
   },
   "17": {
    "status": "Operação Transitória",
@@ -58,20 +58,20 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação especial",
-   "nivel": "informativo",
-   "fonte": "ARTESP",
-   "descricao": null,
-   "desde_fonte": "18/12 10:02",
-   "desde": "2026-12-18T13:00-03:00"
-  },
-  "9": {
    "status": "Operação normal",
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "18/12 04:02",
-   "desde": "2026-12-18T06:55-03:00"
+   "desde_fonte": "18/12 15:07",
+   "desde": "2026-12-18T17:40-03:00"
+  },
+  "9": {
+   "status": "Velocidade Reduzida",
+   "nivel": "alterada",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": null,
+   "desde": "2026-12-18T17:40-03:00"
   },
   "10": {
    "status": null,
