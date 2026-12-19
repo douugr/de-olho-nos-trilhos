@@ -1,5 +1,44 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=46981",
+  "titulo": "Corrida de rua desvia 29 linhas no Ibirapuera neste domingo (20)",
+  "link": "https://diariodostrilhos.com/2026/12/19/corrida-de-rua-desvia-29-linhas-no-ibirapuera-neste-domingo-20/",
+  "publicado": "2026-12-19T16:03-03:00",
+  "resumo": "Previsão é de normalização da operação antes do meio-dia. Publicado: 19/12/2026 às 16h03 A SPTrans informou que neste domingo (20), das 5h até 10h30, será necessário ativar o desvio de 29 linhas de ônibus na região do Ibirapuera devido a corrida de rua. Veja a seguir os itinerários impactados com alteração de percurso por ruas […]",
+  "categorias": [
+   "SPTrans",
+   "ÔNIBUS",
+   "CORRIDA DE RUA",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "SÃO PAULO"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46995",
+  "titulo": "PAESE atende a Linha 3-Vermelha do Metrô neste domingo (20)",
+  "link": "https://diariodostrilhos.com/2026/12/19/paese-atende-a-linha-3-vermelha-do-metro-neste-domingo-20/",
+  "publicado": "2026-12-19T14:03-03:00",
+  "resumo": "Obras de implantação de nova sinalização e sistemas causam interrupção do atendimento. Publicado: 19/12/2026 às 14h03 Neste domingo (20), o Metrô de São Paulo interrompe a operação da Linha 3-Vermelha para avançar com a implantação do novo sistema de sinalização. Na madrugada de domingo (20), à 0h, as estações serão fechadas e reabrirão às 12h […]",
+  "categorias": [
+   "METRO SP",
+   "ÔNIBUS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 3-VERMELHA",
+   "METRÔ DE SÃO PAULO",
+   "PAESE"
+  ],
+  "linhas": [
+   "3"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=46990",
   "titulo": "Linha 7-Rubi tem mudanças na operação deste domingo (20)",
   "link": "https://diariodostrilhos.com/2026/12/19/linha-7-rubi-tem-mudancas-na-operacao-deste-domingo-20/",
