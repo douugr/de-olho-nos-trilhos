@@ -1,5 +1,44 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=46983",
+  "titulo": "Linha 11-Coral tem manutenções neste final de semana",
+  "link": "https://diariodostrilhos.com/2026/12/19/linha-11-coral-tem-manutencoes-neste-final-de-semana/",
+  "publicado": "2026-12-19T08:03-03:00",
+  "resumo": "Trivia Trens realiza serviços nos dias 19 e 20 de dezembro causando alterações no atendimento. Publicado: 19/12/2026 às 08h03A Trívia Trens informou que neste final de semana dos dias 19 e 20 de dezembro de 2026, realizará serviços de manutenção em trecho da Linha 11-Coral, causando mudanças na circulação dos trens. A partir das 20h […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 11-CORAL"
+  ],
+  "linhas": [
+   "11"
+  ],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46992",
+  "titulo": "Linha 17-Ouro funciona parcialmente neste sábado (19)",
+  "link": "https://diariodostrilhos.com/2026/12/19/linha-17-ouro-funciona-parcialmente-neste-sabado-19/",
+  "publicado": "2026-12-19T06:01-03:00",
+  "resumo": "O PAESE com ônibus gratuitos atendem os passageiros no trecho impactado. Publicado: 19/12/2026 às 06h01O Metrô de São Paulo informou que neste sábado (19), o monotrilho da Linha 17-Ouro tem um trecho paralisado devido a manutenções na via e sistemas. Das 6h até às 22h, portanto, durante toda a operação comercial de hoje, os trens […]",
+  "categorias": [
+   "MONOTRILHO",
+   "ÔNIBUS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 17-OURO",
+   "METRÔ DE SÃO PAULO",
+   "PAESE"
+  ],
+  "linhas": [
+   "17"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=46949",
   "titulo": "Alagamento paralisa parte da Linha 7-Rubi nesta quarta (16)",
   "link": "https://diariodostrilhos.com/2026/12/16/alagamento-paralisa-parte-da-linha-7-rubi-nesta-quarta-16/",
