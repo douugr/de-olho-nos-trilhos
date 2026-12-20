@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-19T19:40-03:00",
+ "verificado_em": "2026-12-19T22:34-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -46,10 +46,10 @@
    "desde": "2026-12-18T17:40-03:00"
   },
   "17": {
-   "status": "Operação Parcial",
-   "nivel": "alterada",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-19T08:16-03:00"
+   "desde": "2026-12-19T22:34-03:00"
   },
   "7": {
    "status": "Operação Normal",
@@ -80,12 +80,12 @@
    "desde": null
   },
   "11": {
-   "status": "Operação normal",
-   "nivel": "normal",
+   "status": "Operação especial",
+   "nivel": "informativo",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "19/12 04:03",
-   "desde": "2026-12-19T08:16-03:00"
+   "desde_fonte": null,
+   "desde": "2026-12-19T22:34-03:00"
   },
   "12": {
    "status": "Operação normal",
