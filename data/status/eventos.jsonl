@@ -196,3 +196,6 @@
 {"ts": "2026-12-19T22:34-03:00", "linha": "11", "de": "normal", "para": "informativo", "status": "Operação especial", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-20T04:25-03:00", "linha": "4", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "Direto do Metrô"}
 {"ts": "2026-12-20T04:25-03:00", "linha": "5", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-20T10:37-03:00", "linha": "4", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-20T10:37-03:00", "linha": "5", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-20T10:37-03:00", "linha": "9", "de": "normal", "para": "informativo", "status": "Operação especial", "descricao": null, "fonte": "ARTESP"}
