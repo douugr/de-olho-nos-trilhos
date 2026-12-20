@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-20T10:37-03:00",
+ "verificado_em": "2026-12-20T15:04-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -107,18 +107,5 @@
  "erros": {
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {
-  "7": [
-   {
-    "fonte": "TIC Trens",
-    "nivel": "normal",
-    "status": "Operação Normal"
-   },
-   {
-    "fonte": "ARTESP",
-    "nivel": "informativo",
-    "status": "Operação especial"
-   }
-  ]
- }
+ "divergencias": {}
 }
