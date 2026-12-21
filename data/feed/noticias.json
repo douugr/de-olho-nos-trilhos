@@ -1,5 +1,63 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47009",
+  "titulo": "Falha em trem afeta Linha 5-Lilás",
+  "link": "https://diariodostrilhos.com/2026/12/21/falha-em-trem-afeta-linha-5-lilas/",
+  "publicado": "2026-12-21T11:38-03:00",
+  "resumo": "Operação é realizada com velocidade reduzida e maior tempo de parada. Publicado: 21/12/2026 às 11h35Por volta das 11h25 desta segunda-feira (21), a Motiva informou mudanças na operação da Linha 5-Lilás devido a uma falha de um trem. A composição com problemas estava na estação AACD-Servidor, impactando em todo o carrossel operacional desde Capão Redondo até […]",
+  "categorias": [
+   "MOTIVA",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 5-LILÁS"
+  ],
+  "linhas": [
+   "5"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47004",
+  "titulo": "Linhas 1-Azul e 2-Verde tiveram problemas na manhã desta segunda (21)",
+  "link": "https://diariodostrilhos.com/2026/12/21/linhas-1-azul-e-2-verde-tem-problemas-na-manha-desta-segunda-21/",
+  "publicado": "2026-12-21T11:17-03:00",
+  "resumo": "Tempo de viagem foi maior que o normal devido à ocorrência na região da estação Paraíso. Publicado: 21/12/2026 – Atualizado às 11h32Uma ocorrência de pessoas na via da estação Paraíso, causou reflexos no atendimento dos passageiros nas linhas 1-Azul e 2-Verde, na manhã desta segunda-feira (21). A interferência foi registrada pouco antes das 11 horas […]",
+  "categorias": [
+   "METRO SP",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 1-AZUL",
+   "LINHA 2-VERDE",
+   "METRÔ DE SÃO PAULO",
+   "PARAÍSO"
+  ],
+  "linhas": [
+   "1",
+   "2"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=46997",
+  "titulo": "Deslizamento de terra paralisa parte da Linha 7-Rubi nesta segunda (21)",
+  "link": "https://diariodostrilhos.com/2026/12/21/interferencia-externa-paralisa-parte-da-linha-7-rubi-nesta-segunda-21/",
+  "publicado": "2026-12-21T10:17-03:00",
+  "resumo": "PAESE com ônibus foi acionado para realizar o trajeto afetado. Publicado: 21/12/2026 – Atualizado às 11h20A TIC Trens informou logo depois das 10h desta segunda-feira (21), que em razão da queda de um talude que jogou terra na via e danificou um poste, precisou paralisar nos dois sentidos a operação de trens em um trecho […]",
+  "categorias": [
+   "TIC TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 7-RUBI"
+  ],
+  "linhas": [
+   "7"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=46985",
   "titulo": "Circuito das Estações provoca desvio de 14 linhas neste domingo (20)",
   "link": "https://diariodostrilhos.com/2026/12/19/circuito-das-estacoes-provoca-desvio-de-14-linhas-neste-domingo-20/",
