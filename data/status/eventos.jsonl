@@ -223,3 +223,5 @@
 {"ts": "2026-12-21T13:28-03:00", "linha": "11", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-21T13:28-03:00", "linha": "12", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-21T13:28-03:00", "linha": "13", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-21T20:11-03:00", "linha": "6", "de": "informativo", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-21T20:11-03:00", "linha": "9", "de": "informativo", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
