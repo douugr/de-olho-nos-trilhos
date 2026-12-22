@@ -1,5 +1,43 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47031",
+  "titulo": "Área da futura estação Granja Viana da Linha 22-Marrom é definida",
+  "link": "https://diariodostrilhos.com/2026/12/22/area-da-futura-estacao-granja-viana-da-linha-22-marrom-e-definida/",
+  "publicado": "2026-12-22T07:02-03:00",
+  "resumo": "Governo determina desapropriação do terreno para uso nas obras do metrô. Publicado: 22/12/2026 às 07h02 O Metrô de São Paulo obteve nesta terça-feira (22), permissão para iniciar o processo de desapropriação de terreno dentro da cidade de Cotia, para a Linha 22-Marrom do Metrô. No total é uma área de 13,2 mil metros quadrados que […]",
+  "categorias": [
+   "METRO SP",
+   "COTIA",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "GRANJA VIANA",
+   "LINHA 22-MARROM",
+   "METRÔ DE SÃO PAULO"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47033",
+  "titulo": "Linha 7-Rubi segue com mudanças nesta terça (22)",
+  "link": "https://diariodostrilhos.com/2026/12/22/linha-7-rubi-segue-com-mudancas-nesta-terca-22/",
+  "publicado": "2026-12-22T06:44-03:00",
+  "resumo": "Equipes da TIC Trens trabalham no local onde houve deslizamento de terra danificando sistemas da rede aérea.Publicado: 22/12/2026 às 06h20 Os transtornos causados na Linha 7-Rubi por um deslizamento de terra entre as estações de Francisco Morato e Botujuru, continuam nesta terça-feira (22). Segundo a TIC Trens, o trecho afetado é operado por via única […]",
+  "categorias": [
+   "TIC TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 7-RUBI",
+   "PAESE"
+  ],
+  "linhas": [
+   "7"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47009",
   "titulo": "Falha em trem afetou Linha 5-Lilás",
   "link": "https://diariodostrilhos.com/2026/12/21/falha-em-trem-afeta-linha-5-lilas/",
