@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-23T15:28-03:00",
+ "verificado_em": "2026-12-23T20:23-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -58,12 +58,12 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": null,
-   "desde": "2026-12-23T15:28-03:00"
+   "desde_fonte": "23/12 16:27",
+   "desde": "2026-12-23T20:23-03:00"
   },
   "9": {
    "status": "Operação normal",
@@ -107,18 +107,5 @@
  "erros": {
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {
-  "7": [
-   {
-    "fonte": "TIC Trens",
-    "nivel": "normal",
-    "status": "Operação Normal"
-   },
-   {
-    "fonte": "ARTESP",
-    "nivel": "informativo",
-    "status": "Operação especial"
-   }
-  ]
- }
+ "divergencias": {}
 }
