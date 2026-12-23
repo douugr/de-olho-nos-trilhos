@@ -1,41 +1,49 @@
 {
- "verificado_em": "2026-12-23T01:11-03:00",
+ "verificado_em": "2026-12-23T08:42-03:00",
  "linhas": {
   "1": {
    "status": "Operação Encerrada",
    "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde": "2026-12-23T01:11-03:00",
+   "desatualizado": true
   },
   "2": {
    "status": "Operação Encerrada",
    "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde": "2026-12-23T01:11-03:00",
+   "desatualizado": true
   },
   "3": {
    "status": "Operação Encerrada",
    "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde": "2026-12-23T01:11-03:00",
+   "desatualizado": true
   },
   "15": {
    "status": "Operação Encerrada",
    "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde": "2026-12-23T01:11-03:00",
+   "desatualizado": true
   },
   "4": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
-   "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "23/12 04:42",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "5": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
-   "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "status": "Operação normal",
+   "nivel": "normal",
+   "fonte": "ARTESP",
+   "descricao": null,
+   "desde_fonte": "23/12 04:42",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "6": {
    "status": "Operação Encerrada",
@@ -49,7 +57,8 @@
    "status": "Operação Encerrada",
    "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde": "2026-12-23T01:11-03:00",
+   "desatualizado": true
   },
   "7": {
    "status": "Operação Normal",
@@ -58,20 +67,20 @@
    "desde": "2026-12-07T11:17-03:00"
   },
   "8": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "23/12 00:02",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde_fonte": "23/12 04:02",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "9": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "23/12 00:02",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde_fonte": "23/12 04:02",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "10": {
    "status": null,
@@ -80,45 +89,33 @@
    "desde": null
   },
   "11": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "23/12 00:03",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde_fonte": "23/12 04:03",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "12": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "23/12 00:03",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde_fonte": "23/12 04:03",
+   "desde": "2026-12-23T08:42-03:00"
   },
   "13": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "23/12 00:03",
-   "desde": "2026-12-23T01:11-03:00"
+   "desde_fonte": "23/12 04:03",
+   "desde": "2026-12-23T08:42-03:00"
   }
  },
  "erros": {
+  "Direto do Metrô": "TimeoutError: The read operation timed out",
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {
-  "7": [
-   {
-    "fonte": "TIC Trens",
-    "nivel": "normal",
-    "status": "Operação Normal"
-   },
-   {
-    "fonte": "ARTESP",
-    "nivel": "encerrada",
-    "status": "Operação encerrada"
-   }
-  ]
- }
+ "divergencias": {}
 }

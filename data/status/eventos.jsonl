@@ -263,3 +263,10 @@
 {"ts": "2026-12-23T01:11-03:00", "linha": "11", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-23T01:11-03:00", "linha": "12", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-23T01:11-03:00", "linha": "13", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "4", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "5", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "8", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "9", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "11", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "12", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-23T08:42-03:00", "linha": "13", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
