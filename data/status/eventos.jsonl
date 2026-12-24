@@ -293,3 +293,7 @@
 {"ts": "2026-12-24T08:05-03:00", "linha": "13", "de": "encerrada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-24T14:51-03:00", "linha": "9", "de": "normal", "para": "alterada", "status": "Velocidade Reduzida", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-24T14:51-03:00", "linha": "11", "de": "normal", "para": "alterada", "status": "Velocidade Reduzida", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T19:22-03:00", "linha": "9", "de": "alterada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T19:22-03:00", "linha": "11", "de": "alterada", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T19:22-03:00", "linha": "12", "de": "normal", "para": "alterada", "status": "Operação Parcial", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T19:22-03:00", "linha": "13", "de": "normal", "para": "alterada", "status": "Operação Parcial", "descricao": null, "fonte": "ARTESP"}
