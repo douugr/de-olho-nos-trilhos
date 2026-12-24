@@ -1,5 +1,63 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47089",
+  "titulo": "Falha afeta a Linha 9-Esmeralda nesta quinta (24)",
+  "link": "https://diariodostrilhos.com/2026/12/24/falha-afeta-a-linha-9-esmeralda-nesta-quinta-24/",
+  "publicado": "2026-12-24T13:42-03:00",
+  "resumo": "Passageiros enfrentam tempo maior de viagem e de intervalo entre os trens.Publicado: 24/12/2026 – Atualizado às 13h59A ViaMobilidade informou que a Linha 9-Esmeralda de trens tem mudanças no atendimento aos passageiros na tarde desta quinta-feira (24), devido a falha. O problema foi informado depois das 13h20 no sistema de sinalização impactando o trecho entre as […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 9-ESMERALDA",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "9"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47083",
+  "titulo": "Linha 11-Coral teve velocidade reduzida devido balão",
+  "link": "https://diariodostrilhos.com/2026/12/24/linha-11-coral-tem-velocidade-reduzida-devido-balao/",
+  "publicado": "2026-12-24T09:40-03:00",
+  "resumo": "Objeto causou fogo na Linha 7-Rubi e afetou subestação elétrica que alimenta parte da linha coral. Publicado: 24/12/2026 – Atualizado às 10h06A Linha 11-Coral teve alterações no atendimento aos passageiros na manhã desta quinta-feira (24), devido a queda de um balão na Linha 7. O objeto causou um curto circuito e incêndio que danificou sistemas […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "BALÃO",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 11-CORAL"
+  ],
+  "linhas": [
+   "7",
+   "11"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47075",
+  "titulo": "Queda de balão paralisa Linha 7-Rubi nesta quinta (24)",
+  "link": "https://diariodostrilhos.com/2026/12/24/queda-de-balao-afeta-linha-7-rubi-nesta-quinta-24/",
+  "publicado": "2026-12-24T08:40-03:00",
+  "resumo": "O PAESE foi acionado para atender o trecho e ninguém ficou ferido. Publicado: 24/12/2026 – Atualizado às 09h34A TIC Trens informou pouco antes das 8h20, que a circulação de trens na Linha 7-Rubi nesta quinta-feira (24), tem alterações na operação devido à queda de um balão. O objeto ao cair na rede aérea causou um […]",
+  "categorias": [
+   "TIC TRENS",
+   "BALÃO",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 7-RUBI"
+  ],
+  "linhas": [
+   "7"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47071",
   "titulo": "Estações da Linha 3-Vermelha serão fechadas neste domingo (27)",
   "link": "https://diariodostrilhos.com/2026/12/23/estacoes-da-linha-3-vermelha-serao-fechadas-neste-domingo-27/",
