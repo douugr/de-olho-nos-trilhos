@@ -277,3 +277,10 @@
 {"ts": "2026-12-23T15:28-03:00", "linha": "17", "de": "encerrada", "para": "informativo", "status": "Operação Transitória", "descricao": null, "fonte": "Direto do Metrô"}
 {"ts": "2026-12-23T15:28-03:00", "linha": "8", "de": "normal", "para": "informativo", "status": "Operação especial", "descricao": null, "fonte": "ARTESP"}
 {"ts": "2026-12-23T20:23-03:00", "linha": "8", "de": "informativo", "para": "normal", "status": "Operação normal", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "4", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "5", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "8", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "9", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "11", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "12", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
+{"ts": "2026-12-24T00:32-03:00", "linha": "13", "de": "normal", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "ARTESP"}
