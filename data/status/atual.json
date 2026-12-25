@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-24T23:41-03:00",
+ "verificado_em": "2026-12-25T06:43-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -46,10 +46,10 @@
    "desde": "2026-12-21T20:11-03:00"
   },
   "17": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação Transitória",
+   "nivel": "informativo",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-24T23:41-03:00"
+   "desde": "2026-12-25T06:43-03:00"
   },
   "7": {
    "status": "Operação Normal",
@@ -62,7 +62,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "24/12 04:02",
+   "desde_fonte": "25/12 04:02",
    "desde": "2026-12-24T08:05-03:00"
   },
   "9": {
@@ -70,7 +70,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "24/12 17:37",
+   "desde_fonte": "25/12 04:02",
    "desde": "2026-12-24T19:22-03:00"
   },
   "10": {
@@ -84,23 +84,23 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "24/12 18:08",
+   "desde_fonte": "25/12 04:03",
    "desde": "2026-12-24T19:22-03:00"
   },
   "12": {
-   "status": "Velocidade Reduzida",
-   "nivel": "alterada",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "24/12 20:08",
-   "desde": "2026-12-24T19:22-03:00"
+   "desde_fonte": "25/12 04:18",
+   "desde": "2026-12-25T06:43-03:00"
   },
   "13": {
    "status": "Operação normal",
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "24/12 21:08",
+   "desde_fonte": "25/12 04:03",
    "desde": "2026-12-24T23:41-03:00"
   }
  },
