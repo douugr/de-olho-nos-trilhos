@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-25T22:56-03:00",
+ "verificado_em": "2026-12-26T05:04-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -62,7 +62,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "25/12 19:22",
+   "desde_fonte": "26/12 04:03",
    "desde": "2026-12-25T22:56-03:00"
   },
   "9": {
@@ -70,7 +70,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "25/12 04:02",
+   "desde_fonte": "26/12 04:03",
    "desde": "2026-12-24T19:22-03:00"
   },
   "10": {
@@ -84,7 +84,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "25/12 04:03",
+   "desde_fonte": "26/12 04:03",
    "desde": "2026-12-24T19:22-03:00"
   },
   "12": {
@@ -92,7 +92,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "25/12 04:18",
+   "desde_fonte": "26/12 04:03",
    "desde": "2026-12-25T06:43-03:00"
   },
   "13": {
@@ -100,7 +100,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "25/12 04:03",
+   "desde_fonte": "26/12 04:03",
    "desde": "2026-12-24T23:41-03:00"
   }
  },
