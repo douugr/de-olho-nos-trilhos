@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-27T18:13-03:00",
+ "verificado_em": "2026-12-27T22:26-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -84,16 +84,16 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "27/12 04:03",
+   "desde_fonte": "27/12 22:13",
    "desde": "2026-12-24T19:22-03:00"
   },
   "12": {
-   "status": "Operação especial",
-   "nivel": "informativo",
+   "status": "Operação normal",
+   "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "27/12 04:03",
-   "desde": "2026-12-26T20:15-03:00"
+   "desde_fonte": "27/12 21:53",
+   "desde": "2026-12-27T22:26-03:00"
   },
   "13": {
    "status": "Operação normal",
