@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-28T05:34-03:00",
+ "verificado_em": "2026-12-28T16:38-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -46,10 +46,10 @@
    "desde": "2026-12-21T20:11-03:00"
   },
   "17": {
-   "status": "Operação Encerrada",
-   "nivel": "encerrada",
+   "status": "Operação Transitória",
+   "nivel": "informativo",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-26T23:41-03:00"
+   "desde": "2026-12-28T16:38-03:00"
   },
   "7": {
    "status": "Operação Normal",
@@ -62,7 +62,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "28/12 04:03",
+   "desde_fonte": "28/12 15:47",
    "desde": "2026-12-27T13:44-03:00"
   },
   "9": {
@@ -107,5 +107,18 @@
  "erros": {
   "ViaMobilidade": "ValueError: blocos line-N não encontrados no site da ViaMobilidade (HTML mudou?)"
  },
- "divergencias": {}
+ "divergencias": {
+  "7": [
+   {
+    "fonte": "TIC Trens",
+    "nivel": "normal",
+    "status": "Operação Normal"
+   },
+   {
+    "fonte": "ARTESP",
+    "nivel": "alterada",
+    "status": "Velocidade Reduzida"
+   }
+  ]
+ }
 }
