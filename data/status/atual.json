@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-29T15:11-03:00",
+ "verificado_em": "2026-12-29T20:49-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -62,7 +62,7 @@
    "nivel": "normal",
    "fonte": "ARTESP",
    "descricao": null,
-   "desde_fonte": "29/12 04:03",
+   "desde_fonte": "29/12 17:13",
    "desde": "2026-12-27T13:44-03:00"
   },
   "9": {

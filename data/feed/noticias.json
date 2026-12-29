@@ -1,5 +1,97 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47197",
+  "titulo": "CPTM doa trilhos e dormentes para Ribeirão Pires",
+  "link": "https://diariodostrilhos.com/2026/12/29/cptm-doa-trilhos-e-dormentes-para-ribeirao-pires/",
+  "publicado": "2026-12-29T19:02-03:00",
+  "resumo": "Itens sem uso pela estatal serão utilizados em área do município. Publicado: 29/12/2026 às 19h02 A Companhia Paulista de Trens Metropolitanos (CPTM) publicou nesta terça-feira (29), um termo de doação, destinando para a cidade de Ribeirão Pires, no ABC Paulista, trilhos e dormentes sem uso. De acordo com o documento, são 2.704,50 kg de trilhos, […]",
+  "categorias": [
+   "CPTM",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47225",
+  "titulo": "Quebra de trem faz passageiros caminhar nos trilhos da Linha 8-Diamante",
+  "link": "https://diariodostrilhos.com/2026/12/29/quebra-de-trem-faz-passageiros-caminhar-nos-trilhos-da-linha-8-diamante/",
+  "publicado": "2026-12-29T17:42-03:00",
+  "resumo": "Operação foi normalizada após quase 40 minutos de alterações. Publicado: 29/12/2026 às 17h42A ViaMobilidade informou que a operação da Linha 8-Diamante voltou ao normal no final da tarde desta terça-feira (29), após falha com trem na região de Engenheiro Cardoso. Um trem travou no trecho e os passageiros precisaram abrir as portas, descer na via […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 8-DIAMANTE",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "8"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47201",
+  "titulo": "Homem fica ferido ao descer na via da Linha 11-Coral no Brás",
+  "link": "https://diariodostrilhos.com/2026/12/29/homem-fica-ferido-ao-descer-na-via-da-linha-11-coral-no-bras/",
+  "publicado": "2026-12-29T17:03-03:00",
+  "resumo": "Segundo a concessionária, o acesso foi indevido e a pessoa buscava atravessar de um lado para o outro. Publicado: 29/12/2026 às 17h03Um acidente terminou com um passageiro ferido na estação Brás de trens, no centro de São Paulo, na noite desta segunda-feira (28). De acordo com imagens da página Portal Jardim Helena ZL, é possível […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "BRÁS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 11-CORAL"
+  ],
+  "linhas": [
+   "11"
+  ],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47217",
+  "titulo": "Descarrilamento afeta Linha 7-Rubi na tarde desta terça (29)",
+  "link": "https://diariodostrilhos.com/2026/12/29/descarrilamento-causa-problemas-na-linha-7-rubi-na-tarde-desta-terca-29/",
+  "publicado": "2026-12-29T16:17-03:00",
+  "resumo": "Passageiros desceram nos trilhos e o PAESE com ônibus foi ativado para atender aos passageiros.Publicado: 29/12/2026 às 16h05Um descarrilamento envolvendo trem da TIC Trens, na Linha 7-Rubi, causa alterações na operação dos trens na tarde desta terça-feira (29). Segundo informações da concessionária, era perto das 14h40 quando a composição, passando perto da estação Vila Aurora, […]",
+  "categorias": [
+   "TIC TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 7-RUBI"
+  ],
+  "linhas": [
+   "7"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47211",
+  "titulo": "Motiva abre estações das linhas 4-Amarela e 5-Lilás mais cedo dia 31",
+  "link": "https://diariodostrilhos.com/2026/12/29/motiva-abre-estacoes-das-linhas-4-amarela-e-5-lilas-mais-cedo-dia-31/",
+  "publicado": "2026-12-29T16:02-03:00",
+  "resumo": "A medida acompanha Metrô e atende pedido da organização da São Silvestre. Publicado: 29/12/2026 às 16h02 A Motiva informou que devido a mudança no horário da prova da São Silvestre, marcada para às seis da manhã desta quinta-feira (31), antecipa a abertura das estações das linhas 4-Amarela e 5-Lilás. A partir das 4h, todas as […]",
+  "categorias": [
+   "MOTIVA",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 4-AMARELA",
+   "LINHA 5-LILÁS",
+   "SÃO SILVESTRE"
+  ],
+  "linhas": [
+   "4",
+   "5"
+  ],
+  "possivel_falha": false
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47209",
   "titulo": "Governo cancela desapropriações de duas estações da Linha 16-Violeta",
   "link": "https://diariodostrilhos.com/2026/12/29/governo-cancela-desapropriacoes-de-duas-estacoes-da-linha-16-violeta/",
