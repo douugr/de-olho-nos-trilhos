@@ -1,5 +1,107 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47209",
+  "titulo": "Governo cancela desapropriações de duas estações da Linha 16-Violeta",
+  "link": "https://diariodostrilhos.com/2026/12/29/governo-cancela-desapropriacoes-de-duas-estacoes-da-linha-16-violeta/",
+  "publicado": "2026-12-29T15:01-03:00",
+  "resumo": "Áreas abrigariam as estações Nove de Julho e Jardim Paulista, trajeto antes de chegar na região da Teodoro Sampaio e ou Pinheiros. Publicado: 29/12/2026 às 15h01O Governo de São Paulo por meio da Secretaria de Parcerias em Investimentos (SPI) publicou nesta terça-feira (29), as resoluções 124 e 125, cancelando as desapropriações de áreas que serviriam […]",
+  "categorias": [
+   "METRO SP",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 16-VIOLETA",
+   "METRÔ DE SÃO PAULO"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47202",
+  "titulo": "Agentes da Trivia detém homem suspeito de furto na estação Brás",
+  "link": "https://diariodostrilhos.com/2026/12/29/agentes-da-trivia-detem-homem-suspeito-de-furto-na-estacao-bras/",
+  "publicado": "2026-12-29T14:02-03:00",
+  "resumo": "Passageiros tentaram agredir o apontado como autor da tentativa de levar um celular. Publicado: 29/12/2026 às 14h03Uma confusão foi registrada na plataforma 4 da estação Brás, que atende a Linha 11-Coral da Trivia Trens, na tarde desta segunda-feira (28). Segundo informado por pessoas no local, o suspeito teria tentado pegar um celular de passageiro no […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "ESTAÇÃO BRÁS",
+   "fatured",
+   "LINHA 11-CORAL"
+  ],
+  "linhas": [
+   "11"
+  ],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47214",
+  "titulo": "Expresso Linha 10 no Brás é ampliado até o final de janeiro",
+  "link": "https://diariodostrilhos.com/2026/12/29/expresso-linha-10-no-bras-e-ampliado-ate-o-final-de-janeiro/",
+  "publicado": "2026-12-29T13:55-03:00",
+  "resumo": "Serviço foi muito bem aceito no período do natal e agora segue em operação na manhã e tarde para noite. Publicado: 29/12/2026 às 13h52Depois de quase um mês em testes, a Companhia Paulista de Trens Metropolitanos (CPTM) decidiu ampliar a operação do Expresso da Linha 10 na estação Brás, até o final do mês de […]",
+  "categorias": [
+   "CPTM",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "EXPRESSO LINHA 10",
+   "fatured",
+   "LINHA 10-TURQUESA"
+  ],
+  "linhas": [
+   "10"
+  ],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47193",
+  "titulo": "Falha afetou Linha 17-Ouro na manhã desta terça (29)",
+  "link": "https://diariodostrilhos.com/2026/12/29/falha-afeta-linha-17-ouro-na-manha-desta-terca-29/",
+  "publicado": "2026-12-29T07:52-03:00",
+  "resumo": "Passageiros precisaram trocar de trem no meio do caminho. Publicado: 29/12/2026 – Atualizado às 08h24 Desde o começo da operação desta terça-feira (29), a Linha 17-Ouro do Metrô registrou alterações no atendimento aos passageiros. Em razão de uma falha em equipamento de via, quem seguia sentido estação Morumbi, precisa trocar de trem em Campo Belo […]",
+  "categorias": [
+   "MONOTRILHO",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 17-OURO",
+   "METRÔ DE SÃO PAULO"
+  ],
+  "linhas": [
+   "17"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47191",
+  "titulo": "Devido São Silvestre Metrô abre mais cedo nesta quinta (31)",
+  "link": "https://diariodostrilhos.com/2026/12/29/devido-sao-silvestre-metro-abre-mais-cedo-nesta-quinta-31/",
+  "publicado": "2026-12-29T07:27-03:00",
+  "resumo": "As linhas da estatal começam o atendimento antes do previsto na madrugada. Publicado: 29/12/2026 às 07h25 O Metrô de São Paulo informou que devido a mudança no horário da Corrida de São Silvestre, que será realizada nesta quinta-feira (31), as suas estações abrem as portas mais cedo. A partir das 4h todas as estações das […]",
+  "categorias": [
+   "METRO SP",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 1-AZUL",
+   "LINHA 15-PRATA",
+   "LINHA 17-OURO",
+   "LINHA 2-VERDE",
+   "LINHA 3-VERMELHA",
+   "METRÔ DE SÃO PAULO",
+   "SÃO SILVESTRE"
+  ],
+  "linhas": [
+   "1",
+   "2",
+   "3",
+   "15",
+   "17"
+  ],
+  "possivel_falha": false
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47187",
   "titulo": "Linha 7-Rubi continua com problemas devido deslizamento de terra nesta terça (29)",
   "link": "https://diariodostrilhos.com/2026/12/29/linha-7-rubi-continua-com-problemas-devido-deslizamento-de-terra-nesta-terca-29/",
