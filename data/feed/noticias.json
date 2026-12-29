@@ -1,5 +1,42 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47187",
+  "titulo": "Linha 7-Rubi continua com problemas devido deslizamento de terra nesta terça (29)",
+  "link": "https://diariodostrilhos.com/2026/12/29/linha-7-rubi-continua-com-problemas-devido-deslizamento-de-terra-nesta-terca-29/",
+  "publicado": "2026-12-29T06:42-03:00",
+  "resumo": "PAESE com ônibus está operando como reforço no trajeto afetado. Publicado: 29/12/2026 às 06h39 A TIC Trens informou que os problemas da Linha 7-Rubi continuam nesta terça-feira (29), devido ao novo deslizamento de terra que foi registrado no começo da tarde de ontem. Uma grande camada de barro caiu nos trilhos entre as estações de […]",
+  "categorias": [
+   "TIC TRENS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 7-RUBI"
+  ],
+  "linhas": [
+   "7"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47185",
+  "titulo": "Furto de cabos afeta Linha 9-Esmeralda nesta terça (29)",
+  "link": "https://diariodostrilhos.com/2026/12/29/furto-de-cabos-afeta-linha-9-esmeralda-nesta-terca-29/",
+  "publicado": "2026-12-29T06:24-03:00",
+  "resumo": "Problemas seguem desde ontem a noite. Publicado: 29/12/2026 às 06h22Os problemas na operação da Linha 9-Esmeralda continuam na manhã desta terça-feira (29), segundo informado pela ViaMobilidade. Desde o começo da operação comercial, o trecho entre as estações Cidade Jardim e Berrini é atendido com velocidade reduzida e maior tempo de parada. O motivo foi um […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 9-ESMERALDA",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "9"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47182",
   "titulo": "Falha elétrica prejudica Linha 9-Esmeralda nesta segunda (28)",
   "link": "https://diariodostrilhos.com/2026/12/28/falha-eletrica-prejudica-linha-9-esmeralda-nesta-segunda-28/",
