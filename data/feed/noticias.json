@@ -1,5 +1,40 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47182",
+  "titulo": "Falha elétrica prejudica Linha 9-Esmeralda nesta segunda (28)",
+  "link": "https://diariodostrilhos.com/2026/12/28/falha-eletrica-prejudica-linha-9-esmeralda-nesta-segunda-28/",
+  "publicado": "2026-12-28T20:24-03:00",
+  "resumo": "Trecho impactado é entre Grajaú e Varginha segundo a concessionária. Publicado: 28/12/2026 – Atualizado às 20h34A ViaMobilidade informou por volta das 19h45 desta segunda-feira (28), ter registrado uma falha na Linha 9-Esmeralda, gerando impactos na operação dos trens. O problema é no sistema de energia e está localizado entre as estações de Varginha e Grajaú, […]",
+  "categorias": [
+   "VIA MOBILIDADE",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 9-ESMERALDA",
+   "VIAMOBILIDADE LINHAS 8 E 9"
+  ],
+  "linhas": [
+   "9"
+  ],
+  "possivel_falha": true
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47165",
+  "titulo": "Estação Brás tem recorde de passageiros no período do Natal",
+  "link": "https://diariodostrilhos.com/2026/12/28/estacao-bras-tem-recorde-de-passageiros-no-periodo-do-natal/",
+  "publicado": "2026-12-28T17:15-03:00",
+  "resumo": "Segundo a Trivia Trens, mais de 2,1 milhão de pessoas passou pelo local em dezembro. Publicado: 28/12/2026 às 17h15A Trívia Trens divulgou o levantamento da quantidade de passageiros que passou pela estação Brás, no centro de São Paulo, durante o período natalino, do mês de dezembro, com mais de 2,1 milhão de embarques. Segundo a […]",
+  "categorias": [
+   "TRIVIA TRENS",
+   "BRÁS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47143",
   "titulo": "Projeto de Lei pode criar CNH exclusiva para carros automáticos",
   "link": "https://diariodostrilhos.com/2026/12/28/projeto-de-lei-pode-criar-cnh-exclusiva-para-carros-automaticos/",
