@@ -1,5 +1,45 @@
 [
  {
+  "guid": "https://diariodostrilhos.com/?p=47151",
+  "titulo": "Obras provocam desvio de 27 linhas de ônibus na Zona Sul de SP",
+  "link": "https://diariodostrilhos.com/2027/01/01/obras-provocam-desvio-de-27-linhas-de-onibus-na-zona-sul-de-sp/",
+  "publicado": "2027-01-01T14:03-03:00",
+  "resumo": "Mudanças nos trajetos tem previsão de durar até o término das intervenções na via. Publicado: 01/01/2027 às 14h03 A SPTrans informou que a partir da próxima segunda-feira (4), será necessário empregar o desvio de 27 linhas de ônibus na Zona Sul de São Paulo, em razão de obras. As intervenções serão na Avenida Vereador José […]",
+  "categorias": [
+   "SPTrans",
+   "ÔNIBUS",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "SÃO PAULO"
+  ],
+  "linhas": [],
+  "possivel_falha": false
+ },
+ {
+  "guid": "https://diariodostrilhos.com/?p=47250",
+  "titulo": "Linhas 1-Azul, 2-Verde e 3-Vermelha tiveram restrições na manhã desta sexta (1)",
+  "link": "https://diariodostrilhos.com/2027/01/01/linhas-1-azul-2-verde-e-3-vermelha-tem-restricoes-na-manha-desta-sexta-1/",
+  "publicado": "2027-01-01T09:27-03:00",
+  "resumo": "Atendimento foi realizado com velocidade reduzida em todo o trajeto por cerca de 1h20. Publicado: 01/01/2027 – Atualizado às 10h35Desde às 8h30 até 9h50 desta sexta-feira (1º), as linhas 1-Azul, 2-Verde e 3-Vermelha do Metrô em São Paulo, teve restrições na sua operação devido às ocorrências na via. De acordo com a estatal metroviária, primeiro […]",
+  "categorias": [
+   "METRO SP",
+   "DIARIO DA CPTM",
+   "DIARIO DOS TRILHOS",
+   "fatured",
+   "LINHA 1-AZUL",
+   "LINHA 2-VERDE",
+   "LINHA 3-VERMELHA",
+   "METRÔ DE SÃO PAULO"
+  ],
+  "linhas": [
+   "1",
+   "2",
+   "3"
+  ],
+  "possivel_falha": true
+ },
+ {
   "guid": "https://diariodostrilhos.com/?p=47244",
   "titulo": "Tarifa dos ônibus em Guarulhos vai subir para R$ 6,50",
   "link": "https://diariodostrilhos.com/2026/12/31/tarifa-dos-onibus-em-guarulhos-vai-subir-para-r-650/",
