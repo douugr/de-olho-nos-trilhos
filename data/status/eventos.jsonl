@@ -346,3 +346,4 @@
 {"ts": "2026-12-31T12:53-03:00", "linha": "3", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
 {"ts": "2026-12-31T12:53-03:00", "linha": "15", "de": "encerrada", "para": "normal", "status": "Operação Normal", "descricao": null, "fonte": "Direto do Metrô"}
 {"ts": "2026-12-31T12:53-03:00", "linha": "17", "de": "encerrada", "para": "informativo", "status": "Operação Transitória", "descricao": null, "fonte": "Direto do Metrô"}
+{"ts": "2026-12-31T23:20-03:00", "linha": "17", "de": "informativo", "para": "encerrada", "status": "Operação Encerrada", "descricao": null, "fonte": "Direto do Metrô"}

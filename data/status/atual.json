@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-31T18:39-03:00",
+ "verificado_em": "2026-12-31T23:20-03:00",
  "linhas": {
   "1": {
    "status": "Operação Normal",
@@ -46,10 +46,10 @@
    "desde": "2026-12-21T20:11-03:00"
   },
   "17": {
-   "status": "Operação Transitória",
-   "nivel": "informativo",
+   "status": "Operação Encerrada",
+   "nivel": "encerrada",
    "fonte": "Direto do Metrô",
-   "desde": "2026-12-31T12:53-03:00"
+   "desde": "2026-12-31T23:20-03:00"
   },
   "7": {
    "status": "Operação Normal",
